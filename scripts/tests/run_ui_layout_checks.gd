@@ -278,7 +278,7 @@ func _verify_game(label: String, window_size: Vector2i, scene: Control) -> void:
 	_rect_inside(badge_rect, canvas_rect, label + " PlayerBadge")
 	_check(player_badge.rotation == 0.0 and badge_rect.end.x <= field_rect.position.x + 0.5, "%s: Namensschild aufrecht links neben dem eigenen Feld" % label)
 	_check(player_rect.position.y > piles_rect.end.y, "%s: eigene Auslage unterhalb der Stapel" % label)
-	_check(absf(field_rect.get_center().x - board_rect.get_center().x) <= BADGE_CENTER_TOLERANCE, "%s: eigene Auslage mittig (mit Schild)" % label)
+	_check(absf(field_rect.get_center().x - board_rect.get_center().x) <= 1.0, "%s: eigene Auslage exakt mittig" % label)
 	var visible_cards := 0
 	var cards_inside := true
 	var cards_ok := true
@@ -423,11 +423,7 @@ func _check_seating(player_count: int, expected: Array) -> void:
 		root.size = case[1]
 		await _wait_frames(4)
 		var label := "%d Spieler %s" % [player_count, case[0]]
-		# 1vs1 quer: auf breiten Flaechen sitzt der Gegner gross rechts,
-		# hochkant bleibt er gegenueber oben.
 		var dirs: Array = expected
-		if player_count == 2 and case[0] == "16:9":
-			dirs = ["right"]
 		var canvas_rect := Rect2(Vector2.ZERO, root.get_visible_rect().size)
 		var board := scene.get_node("%Board") as Control
 		var board_rect := board.get_global_rect()
@@ -444,8 +440,6 @@ func _check_seating(player_count: int, expected: Array) -> void:
 			var own_card := (scene.get_node("%PlayerGrid") as GridContainer).get_child(0) as Control
 			var opp_card := (opponents[0] as GridContainer).get_child(0) as Control
 			_check(own_card.custom_minimum_size.is_equal_approx(opp_card.custom_minimum_size), "%s: 1vs1 beide Felder gleich grosse Karten (%s / %s)" % [label, str(own_card.custom_minimum_size), str(opp_card.custom_minimum_size)])
-			if case[0] == "16:9":
-				_check(own_card.custom_minimum_size.x >= 90.0, "%s: 1vs1 quer grosse Karten (%s)" % [label, str(own_card.custom_minimum_size)])
 		var side_centers: Array = []
 		for i in mini(opponents.size(), expected.size()):
 			var panel := opponents[i] as Control

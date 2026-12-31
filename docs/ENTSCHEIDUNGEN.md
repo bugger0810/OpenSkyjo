@@ -285,3 +285,19 @@ Folgen:
 - Geprueft: 85 Tests, Layout-Checks, Ablauf-Check, Screenshots 1vs1 bei
   1455x720 (Zug, gezogen, Fokus), 1280x720, 4 Spieler 1455x720 und 1vs1
   hochkant.
+
+## 2026-12-31 – 1vs1 wieder Face-to-Face, unteres Feld zentriert
+
+- Der vorige Eintrag (Felder links/rechts) wird zurueckgenommen: Face-to-Face
+  gefaellt besser. 1vs1 ist wieder Gegner oben (180 Grad), eigene Auslage
+  unten, Stapel dazwischen.
+- Fehler behoben: Bisher wurde die Gruppe aus Schild "DU" und Feld mittig
+  gesetzt. Dadurch stand das eigene Feld 36 px rechts neben der Tischmitte,
+  waehrend Gegnerfeld und Stapel mittig waren. Jetzt wird das Feld selbst
+  auf die Tischmitte gesetzt; das Schild haengt links daneben (ohne Einfluss
+  auf die Mitte).
+- Layout-Check verschaerft: eigene Auslage muss exakt mittig stehen
+  (Abweichung <= 1 px statt 40 px).
+- Die groesseren HUD-Texte auf breiten Flaechen bleiben.
+- Geprueft: 85 Tests, Layout-Checks, Ablauf-Check, Screenshots 1vs1
+  1455x720 (Zug, gezogen), 4 Spieler 1455x720, 1vs1 hochkant.

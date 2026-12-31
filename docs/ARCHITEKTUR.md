@@ -128,10 +128,8 @@ Layout-Konzept Spieltisch (Konzept `docs/Spielfeld_Handoff.zip`):
 - Gegnerfokus als reine Lesehilfe: Klick auf ein Gegnerfeld zeigt die
   Auslage gross und aufrecht in der Tischmitte; HUD bleibt sichtbar, der
   Spielzustand aendert sich nicht, verdeckte Karten bleiben verdeckt.
-- 1vs1 quer auf breiten Flaechen (`Breite >= Hoehe * 1.35`): eigene Auslage
-  gross links, Gegnerfeld gross rechts (um -90 Grad gedreht), Stapel mittig
-  zwischen beiden. Hochkant und schmale Querflaechen: Gegner oben, eigene
-  Auslage unten, beide gleich gross.
+- 1vs1: Face-to-Face, Gegner oben (180 Grad gedreht), eigene Auslage unten,
+  beide gleich gross und exakt mittig; das Schild "DU" haengt links daneben.
 - Hochkant: kleinere Schriften und Felder; die Aufteilung folgt weiterhin
   nur `Responsive` (Seitenverhaeltnis), nicht der Plattform.
 - Bedienung: Tap/Klick und Drag and Drop; Tastatur optional (Zahlen 1-12,
