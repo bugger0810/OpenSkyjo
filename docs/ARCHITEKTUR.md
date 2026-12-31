@@ -99,7 +99,12 @@ UI-Bausteine:
   als Rand setzt (Notch, Rundecken, Status-/Gestenleiste). Auf Desktop
   und Web normalerweise 0.
 - `assets/theme/game_theme.tres`: Farben, Schriftgroessen und Knopf-Stile
-  (Touch-Flaeche mindestens 64 px).
+  (Touch-Flaeche mindestens 64 px), Schriften `Fredoka` (UI) und `Titan One`
+  (Titel) aus `assets/fonts/`, Typ-Variante `BoldLabel` fuer fette Labels.
+- `assets/theme/table_bg.jpg`: eigener Tischhintergrund (Filz, Licht,
+  Vignette), in jeder Szene als `Felt` im `Background`-ColorRect.
+- `scripts/ui/card_fan.gd`: Deko-Kartenfaecher im Hauptmenue, rein gezeichnet
+  aus den vorhandenen Karten-Texturen.
 
 Regeln fuer alle Szenen:
 

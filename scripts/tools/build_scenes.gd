@@ -7,6 +7,8 @@ const THEME_PATH := "res://assets/theme/game_theme.tres"
 const CARD_SCENE := "res://scenes/card.tscn"
 const AVATAR_SCRIPT := "res://scripts/ui/avatar_icon.gd"
 const SAFE_AREA_SCRIPT := "res://scripts/ui/safe_area.gd"
+const BG_TEX := "res://assets/theme/table_bg.jpg"
+const TITLE_FONT := "res://assets/fonts/TitanOne-Regular.ttf"
 const INK := Color(0.09, 0.168627, 0.180392, 1.0)
 const CREAM := Color(0.965, 0.945, 0.91)
 const MUTED := Color(0.74, 0.82, 0.8)
@@ -123,6 +125,43 @@ func _flat_style(bg: Color, border: Color, border_width: int, radius: int, pad_h
 	return style
 
 
+## Glasiger Rahmen mit weichem Schatten (fuer Felder, HUD, Fokus, Formular).
+func _glass_style(bg: Color, border: Color, border_width: int, radius: int, pad_h: int = 0, pad_v: int = 0, shadow_size: int = 18, shadow_alpha: float = 0.4) -> StyleBoxFlat:
+	var style := _flat_style(bg, border, border_width, radius, pad_h, pad_v)
+	style.shadow_color = Color(0.0, 0.02, 0.03, shadow_alpha)
+	style.shadow_size = shadow_size
+	style.shadow_offset = Vector2(0, 8)
+	return style
+
+
+## Tisch-Hintergrund: dunkle Flaeche (ColorRect) mit Filz-Textur darueber,
+## fuellt die ganze Szene.
+func _background(root: Control) -> void:
+	var bg := ColorRect.new()
+	bg.name = "Background"
+	bg.color = INK
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(bg)
+	_full(bg)
+	var felt := TextureRect.new()
+	felt.name = "Felt"
+	felt.texture = load(BG_TEX)
+	felt.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	felt.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	felt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bg.add_child(felt)
+	_full(felt)
+
+
+func _style_title(label: Label) -> void:
+	label.add_theme_font_override("font", load(TITLE_FONT))
+	label.add_theme_color_override("font_color", CREAM)
+	label.add_theme_color_override("font_shadow_color", Color(0.01, 0.03, 0.04, 0.6))
+	label.add_theme_constant_override("shadow_offset_x", 0)
+	label.add_theme_constant_override("shadow_offset_y", 4)
+	label.add_theme_constant_override("shadow_outline_size", 8)
+
+
 func _avatar(parent: Node, avatar_name: String, size: float, is_bot: bool, accent: Color) -> Control:
 	var icon := Control.new()
 	icon.name = avatar_name
@@ -142,11 +181,19 @@ func _field_badge(parent: Node, badge_name: String, text: String, is_bot: bool, 
 	badge.unique_name_in_owner = unique
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(badge)
+	var chip := Panel.new()
+	chip.name = "Chip"
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.add_theme_stylebox_override("panel", _glass_style(Color(0.03, 0.075, 0.09, 0.72), Color(MINT.r, MINT.g, MINT.b, 0.28), 1, 18, 0, 0, 8, 0.35))
+	chip.position = Vector2(0, 2)
+	chip.size = Vector2(64, 54)
+	badge.add_child(chip)
 	var icon := _avatar(badge, "Avatar", 34.0, is_bot, MINT if not is_bot else Color(0.91, 0.79, 0.54))
 	icon.position = Vector2(15, 0)
 	var label := _label(badge, "Name", text, 12)
 	label.position = Vector2(0, 38)
 	label.size = Vector2(64, 18)
+	label.theme_type_variation = "BoldLabel"
 	label.add_theme_color_override("font_color", CREAM)
 	label.clip_text = true
 	badge.size = Vector2(64, 58)
@@ -162,11 +209,7 @@ func _build_setup() -> void:
 	root.set_script(load("res://scripts/ui/setup.gd"))
 	_full(root)
 
-	var bg := ColorRect.new()
-	bg.name = "Background"
-	bg.color = INK
-	root.add_child(bg)
-	_full(bg)
+	_background(root)
 
 	var safe := _safe_area(root)
 
@@ -192,10 +235,17 @@ func _build_setup() -> void:
 	header.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var title := _label(header, "Title", "Neues Spiel", 46)
 	title.unique_name_in_owner = true
-	_label(header, "Subtitle", "Spielerzahl, Name und Bot-Stufe", 18)
+	_style_title(title)
+	var subtitle := _label(header, "Subtitle", "Spielerzahl, Name und Bot-Stufe", 18)
+	subtitle.add_theme_color_override("font_color", Color(0.76, 0.91, 0.83, 1))
 
-	var form := _vbox("Form", content, 14)
-	form.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var form_card := PanelContainer.new()
+	form_card.name = "FormCard"
+	form_card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	form_card.add_theme_stylebox_override("panel", _glass_style(Color(0.075, 0.145, 0.165, 0.78), Color(MINT.r, MINT.g, MINT.b, 0.3), 1, 24, 24, 22, 26, 0.45))
+	content.add_child(form_card)
+
+	var form := _vbox("Form", form_card, 14)
 	form.custom_minimum_size = Vector2(340, 0)
 
 	var name_row := _vbox("NameRow", form, 4)
@@ -250,9 +300,11 @@ func _build_round_result() -> void:
 	root.visible = false
 	_full(root)
 
+	_background(root)
+
 	var dim := ColorRect.new()
 	dim.name = "Dim"
-	dim.color = Color(0, 0, 0, 0.6)
+	dim.color = Color(0, 0, 0, 0.55)
 	root.add_child(dim)
 	_full(dim)
 
@@ -280,9 +332,11 @@ func _build_round_result() -> void:
 	panel.add_child(pad)
 
 	var box := _vbox("Box", pad, 12)
-	var title := _label(box, "Title", "Runde beendet", 32)
+	var title := _label(box, "Title", "Runde beendet", 34)
 	title.unique_name_in_owner = true
+	_style_title(title)
 	var info := _label(box, "Info", "", 16)
+	info.add_theme_color_override("font_color", Color(0.78, 0.86, 0.84, 1))
 	info.unique_name_in_owner = true
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.custom_minimum_size = Vector2(360, 0)
@@ -305,8 +359,9 @@ func _build_round_result() -> void:
 	rows.unique_name_in_owner = true
 	rows.custom_minimum_size = Vector2(360, 0)
 
-	var winner := _label(box, "Winner", "", 24)
+	var winner := _label(box, "Winner", "", 28)
 	winner.unique_name_in_owner = true
+	winner.add_theme_color_override("font_color", Color(1.0, 0.86, 0.62, 1))
 	winner.visible = false
 	winner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
@@ -329,11 +384,7 @@ func _build_game() -> void:
 	root.set_script(load("res://scripts/ui/game.gd"))
 	_full(root)
 
-	var bg := ColorRect.new()
-	bg.name = "Background"
-	bg.color = INK
-	root.add_child(bg)
-	_full(bg)
+	_background(root)
 
 	var safe := _safe_area(root)
 
@@ -360,7 +411,7 @@ func _build_game() -> void:
 	player_field.name = "PlayerField"
 	player_field.unique_name_in_owner = true
 	player_field.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	player_field.add_theme_stylebox_override("panel", _flat_style(Color(1, 1, 1, 0.035), Color(MINT.r, MINT.g, MINT.b, 0.22), 1, 18))
+	player_field.add_theme_stylebox_override("panel", _glass_style(Color(0.03, 0.075, 0.09, 0.4), Color(MINT.r, MINT.g, MINT.b, 0.3), 1, 20, 0, 0, 16, 0.32))
 	board.add_child(player_field)
 	_field_badge(board, "PlayerBadge", "DU", false, true)
 
@@ -368,7 +419,7 @@ func _build_game() -> void:
 		var frame := Panel.new()
 		frame.name = "OpponentFrame%d" % o
 		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		frame.add_theme_stylebox_override("panel", _flat_style(Color(1, 1, 1, 0.035), Color(MINT.r, MINT.g, MINT.b, 0.22), 1, 18))
+		frame.add_theme_stylebox_override("panel", _glass_style(Color(0.03, 0.075, 0.09, 0.4), Color(MINT.r, MINT.g, MINT.b, 0.3), 1, 20, 0, 0, 16, 0.32))
 		board.add_child(frame)
 		_field_badge(board, "OpponentBadge%d" % o, "BOT %d" % (o + 1), true)
 
@@ -448,7 +499,7 @@ func _build_game() -> void:
 	focus_bg.name = "FocusBg"
 	focus_bg.unique_name_in_owner = true
 	focus_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	focus_bg.add_theme_stylebox_override("panel", _flat_style(Color(0.075, 0.145, 0.17, 0.97), Color(MINT.r, MINT.g, MINT.b, 0.55), 2, 20))
+	focus_bg.add_theme_stylebox_override("panel", _glass_style(Color(0.06, 0.12, 0.145, 0.98), Color(0.965, 0.847, 0.604, 0.55), 2, 26, 0, 0, 30, 0.55))
 	focus_view.add_child(focus_bg)
 	_full(focus_bg)
 
@@ -458,6 +509,7 @@ func _build_game() -> void:
 	focus_header.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var focus_name := _label(focus_header, "FocusName", "Bot", 24, false)
 	focus_name.unique_name_in_owner = true
+	focus_name.theme_type_variation = "BoldLabel"
 	focus_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	focus_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	focus_name.add_theme_color_override("font_color", CREAM)
@@ -483,8 +535,8 @@ func _build_game() -> void:
 	status_bar.name = "StatusBar"
 	status_bar.unique_name_in_owner = true
 	game_root.add_child(status_bar)
-	var bar_style := _flat_style(Color(0.055, 0.106, 0.133, 0.95), Color(MINT.r, MINT.g, MINT.b, 0.35), 0, 12, 12, 6)
-	bar_style.border_width_top = 1
+	var bar_style := _glass_style(Color(0.04, 0.085, 0.105, 0.94), Color(MINT.r, MINT.g, MINT.b, 0.3), 1, 20, 16, 7, 20, 0.45)
+	bar_style.shadow_offset = Vector2(0, -6)
 	status_bar.add_theme_stylebox_override("panel", bar_style)
 
 	var status_row := _hbox("StatusBarRow", status_bar, 10)
@@ -509,6 +561,7 @@ func _build_game() -> void:
 	round_label.add_theme_color_override("font_color", MUTED)
 	var turn_label := _label(center_info, "TurnLabel", "Dein Zug", 20)
 	turn_label.unique_name_in_owner = true
+	turn_label.theme_type_variation = "BoldLabel"
 	turn_label.add_theme_color_override("font_color", CREAM)
 	turn_label.clip_text = true
 

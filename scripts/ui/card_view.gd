@@ -78,11 +78,22 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	if size.x < 4.0 or size.y < 4.0:
 		return
+	_draw_shadow()
 	var texture := _card_texture(current_value, is_face_up)
 	if texture != null:
 		draw_texture_rect(texture, Rect2(Vector2.ZERO, size), false)
 	if is_selected or is_playable:
 		_draw_marker()
+
+
+## Weicher Schatten unter der Karte (zwei gestapelte, dunkle Rundrechtecke).
+func _draw_shadow() -> void:
+	var w := size.x
+	var radius := w * RADIUS
+	var soft := Rect2(Vector2(0.0, w * 0.045), size).grow(w * 0.035)
+	draw_colored_polygon(_rr_points(soft, radius + w * 0.03), Color(0.0, 0.01, 0.02, 0.16))
+	var tight := Rect2(Vector2(0.0, w * 0.025), size).grow(w * 0.012)
+	draw_colored_polygon(_rr_points(tight, radius), Color(0.0, 0.01, 0.02, 0.26))
 
 
 func _card_texture(value: int, face_up: bool) -> Texture2D:
@@ -105,9 +116,12 @@ func _draw_marker() -> void:
 	var color := SELECTED_COLOR if is_selected else PLAYABLE_COLOR
 	var width := maxf(2.0, w * (0.085 if is_selected else 0.06))
 	var inset := w * MARKER_INSET
-	# Dunkler Schattenrand fuer Kontrast auf hellen Karten, dann der Rahmen.
-	_stroke_rr(Rect2(Vector2.ZERO, size).grow(-inset), maxf(2.0, radius - inset), MARKER_SHADOW, width + maxf(2.0, w * 0.05))
-	_stroke_rr(Rect2(Vector2.ZERO, size).grow(-inset), maxf(2.0, radius - inset), color, width)
+	var frame_rect := Rect2(Vector2.ZERO, size).grow(-inset)
+	var frame_radius := maxf(2.0, radius - inset)
+	# Weicher Glueh-Rand, dunkler Schattenrand fuer Kontrast, dann der Rahmen.
+	_stroke_rr(frame_rect, frame_radius, Color(color.r, color.g, color.b, 0.22), width + maxf(4.0, w * 0.14))
+	_stroke_rr(frame_rect, frame_radius, MARKER_SHADOW, width + maxf(2.0, w * 0.05))
+	_stroke_rr(frame_rect, frame_radius, color, width)
 
 
 func _rr_points(rect: Rect2, radius: float, steps: int = 5) -> PackedVector2Array:

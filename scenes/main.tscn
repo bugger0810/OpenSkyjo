@@ -1,8 +1,11 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main.gd" id="1_main"]
 [ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="2_theme"]
 [ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="3_safe"]
+[ext_resource type="Texture2D" path="res://assets/theme/table_bg.jpg" id="4_bg"]
+[ext_resource type="FontFile" path="res://assets/fonts/TitanOne-Regular.ttf" id="5_title"]
+[ext_resource type="Script" path="res://scripts/ui/card_fan.gd" id="6_fan"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -21,7 +24,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.09, 0.168627, 0.180392, 1)
+
+[node name="Felt" type="TextureRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="SafeArea" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -55,31 +71,46 @@ size_flags_vertical = 4
 theme_override_constants/separation = 8
 alignment = 1
 
+[node name="CardFan" type="Control" parent="SafeArea/PageMargin/Center/Content/Header"]
+custom_minimum_size = Vector2(320, 172)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("6_fan")
+
 [node name="Title" type="Label" parent="SafeArea/PageMargin/Center/Content/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 72
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 1)
+theme_override_colors/font_shadow_color = Color(0.01, 0.03, 0.04, 0.65)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("5_title")
+theme_override_font_sizes/font_size = 86
 text = "Skyjo"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="SafeArea/PageMargin/Center/Content/Header"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Singleplayer gegen Bots"
+theme_override_colors/font_color = Color(0.76, 0.91, 0.83, 1)
+theme_override_font_sizes/font_size = 20
+text = "SINGLEPLAYER GEGEN BOTS"
 horizontal_alignment = 1
 
 [node name="Actions" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
 alignment = 1
 
 [node name="StartButton" type="Button" parent="SafeArea/PageMargin/Center/Content/Actions"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 64)
+custom_minimum_size = Vector2(300, 68)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
 text = "Spiel starten"
 
 [node name="QuitButton" type="Button" parent="SafeArea/PageMargin/Center/Content/Actions"]
@@ -92,6 +123,7 @@ text = "Beenden"
 
 [node name="Version" type="Label" parent="SafeArea/PageMargin/Center/Content/Actions"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.82, 0.8, 0.7)
 theme_override_font_sizes/font_size = 14
 text = "v0.1.0"
 horizontal_alignment = 1

@@ -23,6 +23,7 @@ eingetragen.
 | Kartenfronten (Zahlen -2..12) | `assets/cards/card_-2.png` bis `card_12.png` | eigenes Werk, vorhanden (600 × 828, 1 : 1,38) |
 | Kartenruecken | `assets/cards/card_back.png` | eigenes Werk, vorhanden |
 | UI-Theme/Farben | `assets/theme/game_theme.tres` | vorhanden |
+| Tisch-Hintergrund (Filz, Licht, Vignette) | `assets/theme/table_bg.jpg` | eigenes Werk (mit Freebuff-Bildgenerierung erstellt), vorhanden |
 | Sounds (Karte legen, aufdecken, abraeumen, Sieg) | `assets/sounds/` | geplant M3 |
 
 ## Asset-Recherche
@@ -84,7 +85,12 @@ Regeln beim Import:
 
 | Datei | Quelle | Autor | Lizenz | Eingetragen am |
 |---|---|---|---|---|
-| _noch keine_ | | | | |
+| `assets/fonts/Fredoka.ttf` (UI-Schrift) | [Google Fonts / Fredoka](https://github.com/google/fonts/tree/main/ofl/fredoka) | Milena Brandao | SIL OFL 1.1 (`assets/fonts/OFL-Fredoka.txt`) | 2026-12-31 |
+| `assets/fonts/TitanOne-Regular.ttf` (Titel-Schrift) | [Google Fonts / Titan One](https://github.com/google/fonts/tree/main/ofl/titanone) | Rodrigo Fuenzalida | SIL OFL 1.1 (`assets/fonts/OFL-TitanOne.txt`) | 2026-12-31 |
+
+Hinweis: `index.html` und der Seitenhintergrund nutzen keinen Original-Namen
+oder keine Original-Grafik von Magilano. Der Tischhintergrund ist ein
+eigenes Werk (Bildgenerierung), keine fremde Aufnahme.
 
 ## Freigabenotiz
 

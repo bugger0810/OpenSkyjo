@@ -1,30 +1,61 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="1_c2oie"]
-[ext_resource type="Script" path="res://scripts/ui/setup.gd" id="2_43g3h"]
-[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="3_tpmpd"]
+[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="1_tpmpd"]
+[ext_resource type="Script" path="res://scripts/ui/setup.gd" id="2_gnj0a"]
+[ext_resource type="Texture2D" path="res://assets/theme/table_bg.jpg" id="3_pkb6o"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="4_upctr"]
+[ext_resource type="FontFile" path="res://assets/fonts/TitanOne-Regular.ttf" id="5_pltm4"]
 
-[node name="Setup" type="Control" unique_id=773595871]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cter"]
+content_margin_left = 24.0
+content_margin_top = 22.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+bg_color = Color(0.075, 0.145, 0.165, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.659, 0.851, 0.745, 0.3)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0, 0.02, 0.03, 0.45)
+shadow_size = 26
+shadow_offset = Vector2(0, 8)
+
+[node name="Setup" type="Control" unique_id=413361572]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme = ExtResource("1_c2oie")
-script = ExtResource("2_43g3h")
+theme = ExtResource("1_tpmpd")
+script = ExtResource("2_gnj0a")
 
-[node name="Background" type="ColorRect" parent="." unique_id=584153525]
+[node name="Background" type="ColorRect" parent="." unique_id=12004985]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 2
 color = Color(0.09, 0.168627, 0.180392, 1)
 
-[node name="SafeArea" type="MarginContainer" parent="." unique_id=1456159360]
+[node name="Felt" type="TextureRect" parent="Background" unique_id=2095136672]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("3_tpmpd")
+mouse_filter = 2
+texture = ExtResource("3_pkb6o")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="PageMargin" type="MarginContainer" parent="SafeArea" unique_id=1326733782]
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=1701832862]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("4_upctr")
+
+[node name="PageMargin" type="MarginContainer" parent="SafeArea" unique_id=769727864]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/margin_left = 28
@@ -32,66 +63,77 @@ theme_override_constants/margin_top = 28
 theme_override_constants/margin_right = 28
 theme_override_constants/margin_bottom = 28
 
-[node name="Center" type="CenterContainer" parent="SafeArea/PageMargin" unique_id=463596850]
+[node name="Center" type="CenterContainer" parent="SafeArea/PageMargin" unique_id=730747614]
 layout_mode = 2
 
-[node name="Content" type="BoxContainer" parent="SafeArea/PageMargin/Center" unique_id=1930842096]
+[node name="Content" type="BoxContainer" parent="SafeArea/PageMargin/Center" unique_id=1535146927]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 40
 alignment = 1
 vertical = true
 
-[node name="Header" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content" unique_id=1765637164]
+[node name="Header" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content" unique_id=914757440]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="SafeArea/PageMargin/Center/Content/Header" unique_id=1415850512]
+[node name="Title" type="Label" parent="SafeArea/PageMargin/Center/Content/Header" unique_id=575259550]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("5_pltm4")
 theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
+theme_override_colors/font_shadow_color = Color(0.01, 0.03, 0.04, 0.6)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/shadow_outline_size = 8
 text = "Neues Spiel"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="SafeArea/PageMargin/Center/Content/Header" unique_id=353023689]
+[node name="Subtitle" type="Label" parent="SafeArea/PageMargin/Center/Content/Header" unique_id=542601013]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.76, 0.91, 0.83, 1)
 text = "Spielerzahl, Name und Bot-Stufe"
 horizontal_alignment = 1
 
-[node name="Form" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content" unique_id=2082644142]
-custom_minimum_size = Vector2(340, 0)
+[node name="FormCard" type="PanelContainer" parent="SafeArea/PageMargin/Center/Content" unique_id=1355813239]
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_2cter")
+
+[node name="Form" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/FormCard" unique_id=1992855679]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="NameRow" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/Form" unique_id=684771583]
+[node name="NameRow" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/FormCard/Form" unique_id=1722260121]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="NameLabel" type="Label" parent="SafeArea/PageMargin/Center/Content/Form/NameRow" unique_id=929406375]
+[node name="NameLabel" type="Label" parent="SafeArea/PageMargin/Center/Content/FormCard/Form/NameRow" unique_id=380146220]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Dein Name"
 
-[node name="NameEdit" type="LineEdit" parent="SafeArea/PageMargin/Center/Content/Form/NameRow" unique_id=866535641]
+[node name="NameEdit" type="LineEdit" parent="SafeArea/PageMargin/Center/Content/FormCard/Form/NameRow" unique_id=77887763]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 text = "Spieler"
 max_length = 16
 
-[node name="CountRow" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/Form" unique_id=1088614200]
+[node name="CountRow" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/FormCard/Form" unique_id=2119822771]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="CountLabel" type="Label" parent="SafeArea/PageMargin/Center/Content/Form/CountRow" unique_id=141832843]
+[node name="CountLabel" type="Label" parent="SafeArea/PageMargin/Center/Content/FormCard/Form/CountRow" unique_id=1060663734]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Spieler am Tisch"
 
-[node name="CountOption" type="OptionButton" parent="SafeArea/PageMargin/Center/Content/Form/CountRow" unique_id=1205226094]
+[node name="CountOption" type="OptionButton" parent="SafeArea/PageMargin/Center/Content/FormCard/Form/CountRow" unique_id=805536719]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
@@ -104,16 +146,16 @@ popup/item_1/id = 1
 popup/item_2/text = "4 Spieler (3 Bots)"
 popup/item_2/id = 2
 
-[node name="LevelRow" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/Form" unique_id=583896383]
+[node name="LevelRow" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/FormCard/Form" unique_id=965978611]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="LevelLabel" type="Label" parent="SafeArea/PageMargin/Center/Content/Form/LevelRow" unique_id=1071296592]
+[node name="LevelLabel" type="Label" parent="SafeArea/PageMargin/Center/Content/FormCard/Form/LevelRow" unique_id=391221332]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Bot-Schwierigkeit"
 
-[node name="LevelOption" type="OptionButton" parent="SafeArea/PageMargin/Center/Content/Form/LevelRow" unique_id=1558915220]
+[node name="LevelOption" type="OptionButton" parent="SafeArea/PageMargin/Center/Content/FormCard/Form/LevelRow" unique_id=2041279909]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
@@ -122,19 +164,19 @@ item_count = 1
 popup/item_0/text = "Einfach"
 popup/item_0/id = 0
 
-[node name="Buttons" type="HBoxContainer" parent="SafeArea/PageMargin/Center/Content/Form" unique_id=2063704994]
+[node name="Buttons" type="HBoxContainer" parent="SafeArea/PageMargin/Center/Content/FormCard/Form" unique_id=41086372]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="BackButton" type="Button" parent="SafeArea/PageMargin/Center/Content/Form/Buttons" unique_id=1517540355]
+[node name="BackButton" type="Button" parent="SafeArea/PageMargin/Center/Content/FormCard/Form/Buttons" unique_id=1615714515]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(124, 64)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Zurück"
 
-[node name="StartButton" type="Button" parent="SafeArea/PageMargin/Center/Content/Form/Buttons" unique_id=2147241713]
+[node name="StartButton" type="Button" parent="SafeArea/PageMargin/Center/Content/FormCard/Form/Buttons" unique_id=2098332300]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(176, 64)
 layout_mode = 2

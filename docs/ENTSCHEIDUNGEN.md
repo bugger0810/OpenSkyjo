@@ -239,3 +239,29 @@ Folgen:
   Sitzordnung, Fokus mit simuliertem X-Klick) und Ablauf-Check gruen;
   Screenshots 1vs1 quer, 4 Spieler quer und hochkant, Fokus waehrend des
   Oeffnens und offen (Sichtpruefung). Auf echten Geraeten nicht getestet.
+
+## 2026-12-31 – Visuelle Aufwertung (Premium-Tisch-Optik)
+
+- **Hintergrund:** eigener Tischhintergrund `assets/theme/table_bg.jpg`
+  (dunkler gruener Filz, warmes Licht in der Mitte, Vignette, goldene
+  Innenlinie). Liegt als Kind `Felt` in jeder Szene im `Background`-ColorRect
+  und deckt die Canvas immer komplett (`STRETCH_KEEP_ASPECT_COVERED`).
+- **Schriften:** `Fredoka` (UI, variabel, Gewicht 700 als `BoldLabel` und
+  Button-Schrift) und `Titan One` (Titel in Menue, Setup, Ergebnis). Beide
+  SIL OFL 1.1, Lizenzen unter `assets/fonts/` und in `docs/ASSETS.md`.
+- **Theme:** Knoepfe mit Goldkante, Schatten und Druck-Zustand; Panels,
+  Eingabefelder, Popups und Tooltips mit Schatten und Rundungen.
+- **Karten:** weicher Schatten unter jeder Karte; waehlbare Karten haben
+  einen Glueh-Rahmen, ausgewaehlt/zum Tauschen markierte Karten einen
+  staerkeren Gold-Rahmen.
+- **Spielfeld:** Felder und Namensschilder sind dunkle Glas-Panels mit
+  Schatten; Schilder haben eine Chip-Flaeche hinter Avatar und Name.
+  Das eigene Feld leuchtet golden, wenn der Mensch dran ist (auch beim
+  Aufdecken), sonst ist es ruhig gruen. Die HUD-Leiste hat Schatten und
+  Rundungen, aktive Punkte sind gold, Punkte der Gegner leicht gedaempft.
+- **Hauptmenue:** Kartenfaecher (`scripts/ui/card_fan.gd`, eigene Karten
+  als Deko) ueber dem Titel, Untertitel in Mint, Version dezent.
+- **Setup/Ergebnis:** Formular in einer Glas-Karte, Titel in Titan One,
+  Gewinnertext gold.
+- Geprueft: 85 Tests, Layout-Checks, Ablauf-Check und Sichtpruefung per
+  Screenshots (Menue, Setup, 4 Spieler quer/hochkant, 1vs1, Fokus, Ergebnis).

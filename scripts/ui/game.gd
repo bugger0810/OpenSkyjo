@@ -16,7 +16,7 @@ const BADGE_W := 64.0
 const BADGE_H := 58.0
 const BADGE_GAP := 8.0
 const STATUS_BAR_HEIGHT := 64.0
-const STATUS_BAR_HEIGHT_PORTRAIT := 56.0
+const STATUS_BAR_HEIGHT_PORTRAIT := 64.0
 const DRAG_THRESHOLD := 10.0
 const FOCUS_STATE_NONE := 0
 const FOCUS_STATE_OPENING := 1
@@ -84,6 +84,8 @@ var _pile_card_size := Vector2(60, 83)
 var _page_margin_value := 14.0
 var _viewport := Vector2.ZERO
 var _score_layout_count := -1
+var _field_idle_style: StyleBoxFlat
+var _field_active_style: StyleBoxFlat
 
 # Drag and Drop
 var _press_view: CardView = null
@@ -114,6 +116,7 @@ func _ready() -> void:
 	state = engine.state
 	_bot_rng.seed = 20261231
 	_collect_nodes()
+	_build_field_styles()
 	_connect_signals()
 	resized.connect(_apply_layout)
 	_apply_layout()
@@ -167,6 +170,25 @@ func _collect_nodes() -> void:
 
 
 # --- Layout ------------------------------------------------------------------
+
+## Rahmen-Stile fuer das eigene Feld: ruhig bei Gegnerzug, golden bei eigenem Zug.
+func _build_field_styles() -> void:
+	_field_idle_style = StyleBoxFlat.new()
+	_field_idle_style.bg_color = Color(0.03, 0.075, 0.09, 0.4)
+	_field_idle_style.border_color = Color(0.659, 0.851, 0.745, 0.3)
+	_field_idle_style.set_border_width_all(1)
+	_field_idle_style.set_corner_radius_all(20)
+	_field_idle_style.shadow_color = Color(0.0, 0.02, 0.03, 0.32)
+	_field_idle_style.shadow_size = 16
+	_field_idle_style.shadow_offset = Vector2(0, 8)
+	_field_active_style = StyleBoxFlat.new()
+	_field_active_style.bg_color = Color(0.05, 0.105, 0.115, 0.5)
+	_field_active_style.border_color = Color(0.965, 0.847, 0.604, 0.72)
+	_field_active_style.set_border_width_all(2)
+	_field_active_style.set_corner_radius_all(20)
+	_field_active_style.shadow_color = Color(0.96, 0.78, 0.45, 0.22)
+	_field_active_style.shadow_size = 22
+	_field_active_style.shadow_offset = Vector2(0, 6)
 
 ## Sitzplaetze der Gegner (Sitz 1..n-1) als Himmelsrichtung auf dem Tisch:
 ## 2 Spieler gegenueber (oben, auf dem Kopf), 3 Spieler links/rechts,
@@ -467,6 +489,8 @@ func _refresh() -> void:
 	var player_count := state.players.size()
 	var kind := str(state.pending.get("type", ""))
 	var human_turn := state.is_active_turn() and state.current_player == PLAYER_SEAT
+	var human_highlight := human_turn or (state.phase == GameState.Phase.SETUP and _human_must_reveal())
+	player_field.add_theme_stylebox_override("panel", _field_active_style if human_highlight else _field_idle_style)
 
 	# Gegner (Sitz 1..n-1 -> Opponent0..2)
 	for o in MAX_OPPONENTS:
@@ -603,6 +627,7 @@ func _refresh_score_bar() -> void:
 	status_row.add_theme_constant_override("separation", int(row_sep))
 	round_label.add_theme_font_size_override("font_size", 10 if compact else 12)
 	turn_label.add_theme_font_size_override("font_size", 15 if compact else 20)
+	center_info.add_theme_constant_override("separation", 2 if compact else 0)
 	menu_button.add_theme_font_size_override("font_size", 13 if compact else 16)
 	menu_button.custom_minimum_size = Vector2(58, 36) if compact else Vector2(84, 44)
 	# Feste, gleiche Mindestbreite fuer links/rechts: Runde/Zug bleiben exakt mittig.
@@ -622,14 +647,16 @@ func _refresh_score_bar() -> void:
 		icon.accent = seat_color
 		icon.custom_minimum_size = Vector2(24, 24) if compact else Vector2(30, 30)
 		var name_label := row.get_node("Info/Name") as Label
+		name_label.theme_type_variation = "BoldLabel"
 		var points_label := row.get_node("Info/Points") as Label
+		points_label.theme_type_variation = "BoldLabel"
 		name_label.text = _short_name(player.display_name, 8 if compact else 14).to_upper()
 		points_label.text = "%d P" % player.total_score
 		name_label.add_theme_font_size_override("font_size", name_font)
 		points_label.add_theme_font_size_override("font_size", points_font)
 		var is_active := i == active
 		name_label.add_theme_color_override("font_color", SCORE_ACTIVE if is_active else MUTED)
-		points_label.add_theme_color_override("font_color", SCORE_ACTIVE if is_active else seat_color)
+		points_label.add_theme_color_override("font_color", SCORE_ACTIVE if is_active else seat_color.darkened(0.08))
 
 
 func _is_player_card_playable(col: int, row: int, human_turn: bool, kind: String) -> bool:

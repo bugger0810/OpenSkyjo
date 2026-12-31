@@ -1,127 +1,235 @@
 [gd_scene format=3]
 
-[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="1_u5sy4"]
-[ext_resource type="Script" path="res://scripts/ui/game.gd" id="2_gee14"]
-[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="3_0tnpc"]
-[ext_resource type="Script" path="res://scripts/ui/avatar_icon.gd" id="4_vtaks"]
-[ext_resource type="PackedScene" path="res://scenes/card.tscn" id="5_kvpfn"]
-[ext_resource type="Script" path="res://scripts/ui/card_view.gd" id="6_dinhu"]
-[ext_resource type="PackedScene" path="res://scenes/round_result.tscn" id="7_kvuet"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trtic"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(1, 1, 1, 0.035)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.659, 0.851, 0.745, 0.22)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ir15t"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(1, 1, 1, 0.035)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.659, 0.851, 0.745, 0.22)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
+[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="1_gee14"]
+[ext_resource type="Script" path="res://scripts/ui/game.gd" id="2_0tnpc"]
+[ext_resource type="Texture2D" path="res://assets/theme/table_bg.jpg" id="3_vtaks"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="4_kvpfn"]
+[ext_resource type="Script" path="res://scripts/ui/avatar_icon.gd" id="5_dinhu"]
+[ext_resource type="PackedScene" path="res://scenes/card.tscn" id="6_kvuet"]
+[ext_resource type="Script" path="res://scripts/ui/card_view.gd" id="7_trtic"]
+[ext_resource type="PackedScene" path="res://scenes/round_result.tscn" id="8_ir15t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ca42v"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(1, 1, 1, 0.035)
+bg_color = Color(0.03, 0.075, 0.09, 0.4)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.659, 0.851, 0.745, 0.22)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
+border_color = Color(0.659, 0.851, 0.745, 0.3)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0.02, 0.03, 0.32)
+shadow_size = 16
+shadow_offset = Vector2(0, 8)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rysoc"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(1, 1, 1, 0.035)
+bg_color = Color(0.03, 0.075, 0.09, 0.72)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.659, 0.851, 0.745, 0.22)
+border_color = Color(0.659, 0.851, 0.745, 0.28)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
+shadow_color = Color(0, 0.02, 0.03, 0.35)
+shadow_size = 8
+shadow_offset = Vector2(0, 8)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.075, 0.145, 0.17, 0.97)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.659, 0.851, 0.745, 0.55)
+bg_color = Color(0.03, 0.075, 0.09, 0.4)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.659, 0.851, 0.745, 0.3)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
+shadow_color = Color(0, 0.02, 0.03, 0.32)
+shadow_size = 16
+shadow_offset = Vector2(0, 8)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_264po"]
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
-bg_color = Color(0.055, 0.106, 0.133, 0.95)
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.03, 0.075, 0.09, 0.72)
+border_width_left = 1
 border_width_top = 1
-border_color = Color(0.659, 0.851, 0.745, 0.35)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.659, 0.851, 0.745, 0.28)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0.02, 0.03, 0.35)
+shadow_size = 8
+shadow_offset = Vector2(0, 8)
 
-[node name="Game" type="Control" unique_id=1187869274]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1kice"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.03, 0.075, 0.09, 0.4)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.659, 0.851, 0.745, 0.3)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0.02, 0.03, 0.32)
+shadow_size = 16
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5newe"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.03, 0.075, 0.09, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.659, 0.851, 0.745, 0.28)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0.02, 0.03, 0.35)
+shadow_size = 8
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37s47"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.03, 0.075, 0.09, 0.4)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.659, 0.851, 0.745, 0.3)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0.02, 0.03, 0.32)
+shadow_size = 16
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bt5mj"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.03, 0.075, 0.09, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.659, 0.851, 0.745, 0.28)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0.02, 0.03, 0.35)
+shadow_size = 8
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1j6l"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.06, 0.12, 0.145, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.965, 0.847, 0.604, 0.55)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0, 0.02, 0.03, 0.55)
+shadow_size = 30
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pl11u"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+bg_color = Color(0.04, 0.085, 0.105, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.659, 0.851, 0.745, 0.3)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0.02, 0.03, 0.45)
+shadow_size = 20
+shadow_offset = Vector2(0, -6)
+
+[node name="Game" type="Control" unique_id=1099712815]
 layout_mode = 3
 anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme = ExtResource("1_u5sy4")
-script = ExtResource("2_gee14")
+theme = ExtResource("1_gee14")
+script = ExtResource("2_0tnpc")
 
-[node name="Background" type="ColorRect" parent="." unique_id=2085318912]
+[node name="Background" type="ColorRect" parent="." unique_id=407760262]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 2
 color = Color(0.09, 0.168627, 0.180392, 1)
 
-[node name="SafeArea" type="MarginContainer" parent="." unique_id=278600294]
+[node name="Felt" type="TextureRect" parent="Background" unique_id=1230717851]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("3_0tnpc")
+mouse_filter = 2
+texture = ExtResource("3_vtaks")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="PageMargin" type="MarginContainer" parent="SafeArea" unique_id=1025493657]
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=939906196]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("4_kvpfn")
+
+[node name="PageMargin" type="MarginContainer" parent="SafeArea" unique_id=374634667]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/margin_left = 14
@@ -129,495 +237,531 @@ theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 14
 
-[node name="GameRoot" type="Control" parent="SafeArea/PageMargin" unique_id=1807103685]
+[node name="GameRoot" type="Control" parent="SafeArea/PageMargin" unique_id=1849622058]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Board" type="Control" parent="SafeArea/PageMargin/GameRoot" unique_id=796070852]
+[node name="Board" type="Control" parent="SafeArea/PageMargin/GameRoot" unique_id=1770676748]
 unique_name_in_owner = true
 anchors_preset = 0
 
-[node name="PlayerField" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1409772356]
+[node name="PlayerField" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=2744548]
 unique_name_in_owner = true
 layout_mode = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_trtic")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ca42v")
 
-[node name="PlayerBadge" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=707320596]
+[node name="PlayerBadge" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=275822283]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_right = 64.0
 offset_bottom = 58.0
 mouse_filter = 2
 
-[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerBadge" unique_id=1899050515]
+[node name="Chip" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board/PlayerBadge" unique_id=1737125753]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 64.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rysoc")
+
+[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerBadge" unique_id=1059905415]
 custom_minimum_size = Vector2(34, 34)
 anchors_preset = 0
 offset_left = 15.0
 offset_right = 49.0
 offset_bottom = 34.0
-script = ExtResource("4_vtaks")
+script = ExtResource("5_dinhu")
 
-[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/Board/PlayerBadge" unique_id=320185814]
+[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/Board/PlayerBadge" unique_id=2040098331]
 layout_mode = 0
 offset_top = 38.0
 offset_right = 64.0
 offset_bottom = 61.0
+theme_type_variation = &"BoldLabel"
 theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "DU"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="OpponentFrame0" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1744758304]
+[node name="OpponentFrame0" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=852647134]
 layout_mode = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ir15t")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
 
-[node name="OpponentBadge0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1395215290]
+[node name="OpponentBadge0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=237600509]
 anchors_preset = 0
 offset_right = 64.0
 offset_bottom = 58.0
 mouse_filter = 2
 
-[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge0" unique_id=87385142]
+[node name="Chip" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge0" unique_id=1903816209]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 64.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_264po")
+
+[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge0" unique_id=2059093399]
 custom_minimum_size = Vector2(34, 34)
 anchors_preset = 0
 offset_left = 15.0
 offset_right = 49.0
 offset_bottom = 34.0
-script = ExtResource("4_vtaks")
+script = ExtResource("5_dinhu")
 is_bot = true
 accent = Color(0.91, 0.79, 0.54, 1)
 
-[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge0" unique_id=1623136684]
+[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge0" unique_id=116558431]
 layout_mode = 0
 offset_top = 38.0
 offset_right = 64.0
 offset_bottom = 61.0
+theme_type_variation = &"BoldLabel"
 theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "BOT 1"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="OpponentFrame1" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=116451842]
+[node name="OpponentFrame1" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=530106838]
 layout_mode = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ca42v")
+theme_override_styles/panel = SubResource("StyleBoxFlat_1kice")
 
-[node name="OpponentBadge1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1647009855]
+[node name="OpponentBadge1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=374158048]
 anchors_preset = 0
 offset_right = 64.0
 offset_bottom = 58.0
 mouse_filter = 2
 
-[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge1" unique_id=1478771703]
+[node name="Chip" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge1" unique_id=413374793]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 64.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5newe")
+
+[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge1" unique_id=1079102403]
 custom_minimum_size = Vector2(34, 34)
 anchors_preset = 0
 offset_left = 15.0
 offset_right = 49.0
 offset_bottom = 34.0
-script = ExtResource("4_vtaks")
+script = ExtResource("5_dinhu")
 is_bot = true
 accent = Color(0.91, 0.79, 0.54, 1)
 
-[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge1" unique_id=1953003170]
+[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge1" unique_id=700215712]
 layout_mode = 0
 offset_top = 38.0
 offset_right = 64.0
 offset_bottom = 61.0
+theme_type_variation = &"BoldLabel"
 theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "BOT 2"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="OpponentFrame2" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1483852025]
+[node name="OpponentFrame2" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=134177277]
 layout_mode = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_rysoc")
+theme_override_styles/panel = SubResource("StyleBoxFlat_37s47")
 
-[node name="OpponentBadge2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=841401315]
+[node name="OpponentBadge2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=494478895]
 anchors_preset = 0
 offset_right = 64.0
 offset_bottom = 58.0
 mouse_filter = 2
 
-[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge2" unique_id=1185854940]
+[node name="Chip" type="Panel" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge2" unique_id=1596975877]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 64.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bt5mj")
+
+[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge2" unique_id=138692557]
 custom_minimum_size = Vector2(34, 34)
 anchors_preset = 0
 offset_left = 15.0
 offset_right = 49.0
 offset_bottom = 34.0
-script = ExtResource("4_vtaks")
+script = ExtResource("5_dinhu")
 is_bot = true
 accent = Color(0.91, 0.79, 0.54, 1)
 
-[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge2" unique_id=1705416447]
+[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/Board/OpponentBadge2" unique_id=1214795198]
 layout_mode = 0
 offset_top = 38.0
 offset_right = 64.0
 offset_bottom = 61.0
+theme_type_variation = &"BoldLabel"
 theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "BOT 3"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Opponent0" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=2031113407]
+[node name="Opponent0" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=111103748]
 layout_mode = 0
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 4
 
-[node name="Card0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=2057250991 instance=ExtResource("5_kvpfn")]
+[node name="Card0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1819488860 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1781164880 instance=ExtResource("5_kvpfn")]
+[node name="Card1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=428669581 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1359535347 instance=ExtResource("5_kvpfn")]
+[node name="Card2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1771999118 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card3" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=422977668 instance=ExtResource("5_kvpfn")]
+[node name="Card3" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=733551084 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card4" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1584453144 instance=ExtResource("5_kvpfn")]
+[node name="Card4" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1190327286 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card5" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1235622775 instance=ExtResource("5_kvpfn")]
+[node name="Card5" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=310127081 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card6" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=205909376 instance=ExtResource("5_kvpfn")]
+[node name="Card6" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1475806275 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card7" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=346307244 instance=ExtResource("5_kvpfn")]
+[node name="Card7" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=311240346 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card8" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=900486803 instance=ExtResource("5_kvpfn")]
+[node name="Card8" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=92570242 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card9" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1557176860 instance=ExtResource("5_kvpfn")]
+[node name="Card9" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=926807756 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card10" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1107139908 instance=ExtResource("5_kvpfn")]
+[node name="Card10" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=89374815 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card11" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=409772085 instance=ExtResource("5_kvpfn")]
+[node name="Card11" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent0" unique_id=1040721467 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Opponent1" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1122019018]
+[node name="Opponent1" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=883072844]
 visible = false
 layout_mode = 0
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 4
 
-[node name="Card0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1189486732 instance=ExtResource("5_kvpfn")]
+[node name="Card0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=465673474 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=261874933 instance=ExtResource("5_kvpfn")]
+[node name="Card1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=872328199 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=2113886690 instance=ExtResource("5_kvpfn")]
+[node name="Card2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1998544885 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card3" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=896056856 instance=ExtResource("5_kvpfn")]
+[node name="Card3" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1200271423 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card4" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1156648350 instance=ExtResource("5_kvpfn")]
+[node name="Card4" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1334169820 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card5" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1156759929 instance=ExtResource("5_kvpfn")]
+[node name="Card5" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=2143645997 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card6" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=692644090 instance=ExtResource("5_kvpfn")]
+[node name="Card6" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1279026454 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card7" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=41435424 instance=ExtResource("5_kvpfn")]
+[node name="Card7" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1878953034 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card8" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1915495909 instance=ExtResource("5_kvpfn")]
+[node name="Card8" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=895065605 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card9" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1175812957 instance=ExtResource("5_kvpfn")]
+[node name="Card9" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=1189433213 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card10" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=346831256 instance=ExtResource("5_kvpfn")]
+[node name="Card10" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=88487876 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card11" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=469668860 instance=ExtResource("5_kvpfn")]
+[node name="Card11" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent1" unique_id=825762977 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Opponent2" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1728878613]
+[node name="Opponent2" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1465758941]
 visible = false
 layout_mode = 0
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 4
 
-[node name="Card0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=174489378 instance=ExtResource("5_kvpfn")]
+[node name="Card0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=195167566 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=1635235012 instance=ExtResource("5_kvpfn")]
+[node name="Card1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=1749856649 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=1066191811 instance=ExtResource("5_kvpfn")]
+[node name="Card2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=271957181 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card3" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=1364605099 instance=ExtResource("5_kvpfn")]
+[node name="Card3" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=180390486 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card4" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=302489820 instance=ExtResource("5_kvpfn")]
+[node name="Card4" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=98095647 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card5" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=167418179 instance=ExtResource("5_kvpfn")]
+[node name="Card5" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=869730729 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card6" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=463829719 instance=ExtResource("5_kvpfn")]
+[node name="Card6" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=1132176346 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card7" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=2047298142 instance=ExtResource("5_kvpfn")]
+[node name="Card7" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=900973112 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card8" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=1245509474 instance=ExtResource("5_kvpfn")]
+[node name="Card8" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=1655505286 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card9" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=663208071 instance=ExtResource("5_kvpfn")]
+[node name="Card9" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=452083936 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card10" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=929216433 instance=ExtResource("5_kvpfn")]
+[node name="Card10" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=1090200212 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card11" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=1755092874 instance=ExtResource("5_kvpfn")]
+[node name="Card11" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Opponent2" unique_id=534900250 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(34, 46)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="PlayerArea" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=111003471]
+[node name="PlayerArea" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=641531177]
 unique_name_in_owner = true
 layout_mode = 0
 theme_override_constants/separation = 0
 
-[node name="PlayerGrid" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea" unique_id=1243969373]
+[node name="PlayerGrid" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea" unique_id=424938504]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 4
 
-[node name="Slot0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1947231599 instance=ExtResource("5_kvpfn")]
+[node name="Slot0" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=910817651 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1592552151 instance=ExtResource("5_kvpfn")]
+[node name="Slot1" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1623287978 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1890604445 instance=ExtResource("5_kvpfn")]
+[node name="Slot2" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=30288379 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot3" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=854849328 instance=ExtResource("5_kvpfn")]
+[node name="Slot3" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=2059815655 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot4" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=992112353 instance=ExtResource("5_kvpfn")]
+[node name="Slot4" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=216615024 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot5" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=975074628 instance=ExtResource("5_kvpfn")]
+[node name="Slot5" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1695656414 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot6" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=248414190 instance=ExtResource("5_kvpfn")]
+[node name="Slot6" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1241696721 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot7" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1587510193 instance=ExtResource("5_kvpfn")]
+[node name="Slot7" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=74695844 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot8" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1806298474 instance=ExtResource("5_kvpfn")]
+[node name="Slot8" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=888092557 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot9" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=25172804 instance=ExtResource("5_kvpfn")]
+[node name="Slot9" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=311044680 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot10" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1382505272 instance=ExtResource("5_kvpfn")]
+[node name="Slot10" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1611328712 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Slot11" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=2115764756 instance=ExtResource("5_kvpfn")]
+[node name="Slot11" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/PlayerArea/PlayerGrid" unique_id=1676157931 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Piles" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1980615408]
+[node name="Piles" type="Control" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=765082219]
 unique_name_in_owner = true
 anchors_preset = 0
 
-[node name="StockCard" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Piles" unique_id=1971263192 instance=ExtResource("5_kvpfn")]
+[node name="StockCard" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Piles" unique_id=10968134 instance=ExtResource("6_kvuet")]
 unique_name_in_owner = true
 texture_filter = 4
 custom_minimum_size = Vector2(68, 94)
 anchors_preset = 0
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 preview_value = 0
 
-[node name="DiscardCard" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Piles" unique_id=1036550769 instance=ExtResource("5_kvpfn")]
+[node name="DiscardCard" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Piles" unique_id=1866194852 instance=ExtResource("6_kvuet")]
 unique_name_in_owner = true
 texture_filter = 4
 custom_minimum_size = Vector2(68, 94)
 anchors_preset = 0
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="DrawnBox" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/Board/Piles" unique_id=955907387]
+[node name="DrawnBox" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/Board/Piles" unique_id=1438856776]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
 theme_override_constants/separation = 0
 
-[node name="DrawnCard" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Piles/DrawnBox" unique_id=1191692142 instance=ExtResource("5_kvpfn")]
+[node name="DrawnCard" type="Control" parent="SafeArea/PageMargin/GameRoot/Board/Piles/DrawnBox" unique_id=1475908510 instance=ExtResource("6_kvuet")]
 unique_name_in_owner = true
 texture_filter = 4
 custom_minimum_size = Vector2(68, 94)
 layout_mode = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="ThrowButton" type="Button" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=1409694253]
+[node name="ThrowButton" type="Button" parent="SafeArea/PageMargin/GameRoot/Board" unique_id=88430366]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 52)
@@ -625,13 +769,13 @@ layout_mode = 0
 theme_override_font_sizes/font_size = 20
 text = "Abwerfen"
 
-[node name="FocusLayer" type="Control" parent="SafeArea/PageMargin/GameRoot" unique_id=1697846195]
+[node name="FocusLayer" type="Control" parent="SafeArea/PageMargin/GameRoot" unique_id=1698390209]
 unique_name_in_owner = true
 visible = false
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="FocusDim" type="ColorRect" parent="SafeArea/PageMargin/GameRoot/FocusLayer" unique_id=1608058000]
+[node name="FocusDim" type="ColorRect" parent="SafeArea/PageMargin/GameRoot/FocusLayer" unique_id=1555258088]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
@@ -640,43 +784,44 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.02, 0.05, 0.07, 1)
 
-[node name="FocusView" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer" unique_id=1305807422]
+[node name="FocusView" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer" unique_id=1105249387]
 unique_name_in_owner = true
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="FocusBg" type="Panel" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView" unique_id=274596283]
+[node name="FocusBg" type="Panel" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView" unique_id=2082758901]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
+theme_override_styles/panel = SubResource("StyleBoxFlat_e1j6l")
 
-[node name="FocusHeader" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView" unique_id=1966268658]
+[node name="FocusHeader" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView" unique_id=1252545803]
 unique_name_in_owner = true
 layout_mode = 0
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="FocusName" type="Label" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusHeader" unique_id=2133848432]
+[node name="FocusName" type="Label" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusHeader" unique_id=880089715]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_type_variation = &"BoldLabel"
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "Bot"
 vertical_alignment = 1
 clip_text = true
 
-[node name="FocusClose" type="Button" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusHeader" unique_id=2133228440]
+[node name="FocusClose" type="Button" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusHeader" unique_id=572275450]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "×"
 
-[node name="FocusGrid" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView" unique_id=1758928885]
+[node name="FocusGrid" type="GridContainer" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView" unique_id=1425019473]
 unique_name_in_owner = true
 layout_mode = 0
 mouse_filter = 2
@@ -684,109 +829,109 @@ theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 4
 
-[node name="Card0" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1166144902 instance=ExtResource("5_kvpfn")]
+[node name="Card0" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=730900030 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card1" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1097301840 instance=ExtResource("5_kvpfn")]
+[node name="Card1" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=193020614 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card2" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1961856141 instance=ExtResource("5_kvpfn")]
+[node name="Card2" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=490938137 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card3" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1482438051 instance=ExtResource("5_kvpfn")]
+[node name="Card3" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=848534814 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card4" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=821913946 instance=ExtResource("5_kvpfn")]
+[node name="Card4" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=282161368 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card5" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1110322781 instance=ExtResource("5_kvpfn")]
+[node name="Card5" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=949926397 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card6" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=619279507 instance=ExtResource("5_kvpfn")]
+[node name="Card6" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=2051355696 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card7" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1237997330 instance=ExtResource("5_kvpfn")]
+[node name="Card7" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1650644483 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card8" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=602700966 instance=ExtResource("5_kvpfn")]
+[node name="Card8" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1843469170 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card9" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1051384700 instance=ExtResource("5_kvpfn")]
+[node name="Card9" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1240885516 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card10" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=441788947 instance=ExtResource("5_kvpfn")]
+[node name="Card10" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=1400779626 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="Card11" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=895419512 instance=ExtResource("5_kvpfn")]
+[node name="Card11" type="Control" parent="SafeArea/PageMargin/GameRoot/FocusLayer/FocusView/FocusGrid" unique_id=2116711974 instance=ExtResource("6_kvuet")]
 texture_filter = 4
 custom_minimum_size = Vector2(72, 100)
 layout_mode = 2
 mouse_filter = 2
-script = ExtResource("6_dinhu")
+script = ExtResource("7_trtic")
 
-[node name="StatusBar" type="PanelContainer" parent="SafeArea/PageMargin/GameRoot" unique_id=570135606]
+[node name="StatusBar" type="PanelContainer" parent="SafeArea/PageMargin/GameRoot" unique_id=1979240865]
 unique_name_in_owner = true
 layout_mode = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_264po")
+theme_override_styles/panel = SubResource("StyleBoxFlat_pl11u")
 
-[node name="StatusBarRow" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar" unique_id=434635585]
+[node name="StatusBarRow" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar" unique_id=2070610437]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="ScoreLeft" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=1467727259]
+[node name="ScoreLeft" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=1214428498]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="CenterInfo" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=1426678156]
+[node name="CenterInfo" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=125432049]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(170, 0)
 layout_mode = 2
@@ -794,7 +939,7 @@ size_flags_horizontal = 4
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="RoundLabel" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/CenterInfo" unique_id=1054052417]
+[node name="RoundLabel" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/CenterInfo" unique_id=768094735]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
@@ -802,157 +947,158 @@ theme_override_colors/font_color = Color(0.74, 0.82, 0.8, 1)
 text = "Runde 1"
 horizontal_alignment = 1
 
-[node name="TurnLabel" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/CenterInfo" unique_id=1256214102]
+[node name="TurnLabel" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/CenterInfo" unique_id=121352836]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"BoldLabel"
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "Dein Zug"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="ScoreRight" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=1940738556]
+[node name="ScoreRight" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=853489480]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="MenuButton" type="Button" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/ScoreRight" unique_id=973833407]
+[node name="MenuButton" type="Button" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/ScoreRight" unique_id=1560077361]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(84, 44)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Menü"
 
-[node name="Score0" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=977098030]
+[node name="Score0" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=591670954]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score0" unique_id=1190682691]
+[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score0" unique_id=2069056204]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_vertical = 4
-script = ExtResource("4_vtaks")
+script = ExtResource("5_dinhu")
 
-[node name="Info" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score0" unique_id=1423888525]
+[node name="Info" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score0" unique_id=1875787889]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score0/Info" unique_id=48515930]
+[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score0/Info" unique_id=360582062]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.74, 0.82, 0.8, 1)
 text = "Du"
 
-[node name="Points" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score0/Info" unique_id=1972075504]
+[node name="Points" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score0/Info" unique_id=1672681425]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "0 P"
 
-[node name="Score1" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=405795236]
+[node name="Score1" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=592209170]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score1" unique_id=2138717671]
+[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score1" unique_id=685236551]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_vertical = 4
-script = ExtResource("4_vtaks")
+script = ExtResource("5_dinhu")
 is_bot = true
 accent = Color(0.91, 0.79, 0.54, 1)
 
-[node name="Info" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score1" unique_id=683196283]
+[node name="Info" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score1" unique_id=819102607]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score1/Info" unique_id=1713240355]
+[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score1/Info" unique_id=403323905]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.74, 0.82, 0.8, 1)
 text = "Bot 1"
 
-[node name="Points" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score1/Info" unique_id=176136912]
+[node name="Points" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score1/Info" unique_id=2040907591]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "0 P"
 
-[node name="Score2" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=439379166]
+[node name="Score2" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=1747351692]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score2" unique_id=337135676]
+[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score2" unique_id=765501535]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_vertical = 4
-script = ExtResource("4_vtaks")
+script = ExtResource("5_dinhu")
 is_bot = true
 accent = Color(0.91, 0.79, 0.54, 1)
 
-[node name="Info" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score2" unique_id=262597439]
+[node name="Info" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score2" unique_id=1572769189]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score2/Info" unique_id=528399674]
+[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score2/Info" unique_id=2103503370]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.74, 0.82, 0.8, 1)
 text = "Bot 2"
 
-[node name="Points" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score2/Info" unique_id=108557362]
+[node name="Points" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score2/Info" unique_id=593153209]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "0 P"
 
-[node name="Score3" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=154231293]
+[node name="Score3" type="HBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow" unique_id=963730794]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 alignment = 1
 
-[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score3" unique_id=1910114009]
+[node name="Avatar" type="Control" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score3" unique_id=145984333]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_vertical = 4
-script = ExtResource("4_vtaks")
+script = ExtResource("5_dinhu")
 is_bot = true
 accent = Color(0.91, 0.79, 0.54, 1)
 
-[node name="Info" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score3" unique_id=91125534]
+[node name="Info" type="VBoxContainer" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score3" unique_id=930381841]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score3/Info" unique_id=1752904463]
+[node name="Name" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score3/Info" unique_id=1771223509]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.74, 0.82, 0.8, 1)
 text = "Bot 3"
 
-[node name="Points" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score3/Info" unique_id=202395265]
+[node name="Points" type="Label" parent="SafeArea/PageMargin/GameRoot/StatusBar/StatusBarRow/Score3/Info" unique_id=1137198838]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(0.965, 0.945, 0.91, 1)
 text = "0 P"
 
-[node name="BotTimer" type="Timer" parent="." unique_id=1733040977]
+[node name="BotTimer" type="Timer" parent="." unique_id=730044754]
 unique_name_in_owner = true
 wait_time = 0.45
 one_shot = true
 
-[node name="RoundResult" parent="." unique_id=2054293831 instance=ExtResource("7_kvuet")]
+[node name="RoundResult" parent="." unique_id=811927518 instance=ExtResource("8_ir15t")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
