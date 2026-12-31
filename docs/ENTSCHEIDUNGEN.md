@@ -265,3 +265,23 @@ Folgen:
   Gewinnertext gold.
 - Geprueft: 85 Tests, Layout-Checks, Ablauf-Check und Sichtpruefung per
   Screenshots (Menue, Setup, 4 Spieler quer/hochkant, 1vs1, Fokus, Ergebnis).
+
+## 2026-12-31 – 1vs1 auf breiten Querflaechen: grosse Felder links/rechts
+
+- Grund: Im Browser ist die Canvas oft etwa 2:1 (z. B. 1455x720). Die
+  bisherige 1vs1-Anordnung (zwei Felder uebereinander in der Mitte) liess
+  die Karten winzig und die Seiten leer aussehen.
+- Neue Regel nur ueber das Seitenverhaeltnis: bei 2 Spielern, quer und
+  `Breite >= Hoehe * 1.35` liegt die eigene Auslage aufrecht links, das
+  Gegnerfeld um -90 Grad gedreht rechts (Schild aufrecht darueber), die
+  Stapel stehen senkrecht mittig dazwischen, der Abwerfen-Knopf darunter.
+  Karten und Stapel wachsen mit der Tischbreite (Karten rund 99-120 px
+  breit statt vorher 54 px). Hochkant und schmale Querflaechen bleiben
+  beim bisherigen Aufbau (Gegner oben, eigene Auslage unten, gleiche Groesse).
+- HUD: groessere Avatare (34 px), Punkte 24 px, Zug 22 px, Menue 96x50 px
+  auf breiten Flaechen; hochkant bleibt die kompakte Variante.
+- Layout-Checks angepasst: 1vs1 16:9 prueft Gegner rechts und Karten >= 90 px,
+  1vs1 hochkant weiter Gegner oben mittig.
+- Geprueft: 85 Tests, Layout-Checks, Ablauf-Check, Screenshots 1vs1 bei
+  1455x720 (Zug, gezogen, Fokus), 1280x720, 4 Spieler 1455x720 und 1vs1
+  hochkant.

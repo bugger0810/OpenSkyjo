@@ -261,6 +261,12 @@ func _layout_board(portrait: bool) -> void:
 	var throw_size := throw_button.get_combined_minimum_size()
 	throw_button.size = throw_size
 
+	# 1vs1 auf breiten Querflaechen: eigene Auslage gross links, Gegner gross
+	# rechts, Stapel in der Mitte. Fuellt den Tisch und macht die Karten gross.
+	if player_count == 2 and not portrait and bw >= bh * 1.35:
+		_layout_duel_wide(bw, bh, pile_w, slot_h, pile_gap, visible_slots, throw_size)
+		return
+
 	var top_panel := _panel_for_seat(seats, "top")
 	var top_frame := _frame_for_seat(seats, "top")
 	var top_badge := _badge_for_seat(seats, "top")
@@ -353,6 +359,80 @@ func _layout_board(portrait: bool) -> void:
 		# Schild steht aufrecht ueber dem Feld: oben genug Platz lassen.
 		var side_y := maxf(middle_y, 2.0 + BADGE_H + 2.0 + fsize.x * 0.5)
 		_place_field(panel, frame, badge, Vector2(cx, side_y), float(SEAT_ROTATIONS[seat]), "above")
+
+
+## 1vs1 breit: eigene Auslage aufrecht links, Gegnerfeld rechts (-90 Grad),
+## Stapel senkrecht mittig zwischen beiden, Abwerfen-Knopf unter den Stapeln.
+func _layout_duel_wide(bw: float, bh: float, pile_w: float, slot_h: float, pile_gap: float, visible_slots: Array, throw_size: Vector2) -> void:
+	var center := Vector2(bw * 0.5, bh * 0.5)
+	var side_pad := 10.0
+	var mid_gap := 18.0
+	var piles_w := 3.0 * pile_w + 2.0 * pile_gap
+	var badge_room := 2.0 + BADGE_H + 4.0
+	# Breite: Schild + eigenes Feld + Stapel + Gegnerfeld (gedreht) + Raender.
+	var fixed_w := 2.0 * side_pad + BADGE_W + BADGE_GAP + 3.0 * CARD_GAP + 4.0 * FIELD_PAD + 2.0 * mid_gap + piles_w + CARD_ASPECT * (2.0 * CARD_GAP + 2.0 * FIELD_PAD)
+	var by_width := (bw - fixed_w) / (4.0 + 3.0 * CARD_ASPECT)
+	# Hoehe: Gegnerfeld gedreht (Breite wird Hoehe) braucht Platz fuers Schild.
+	var by_height_badge := (bh - badge_room - 3.0 * CARD_GAP - 2.0 * FIELD_PAD) / 4.0
+	var by_height_own := ((bh - 4.0 - 2.0 * CARD_GAP - 2.0 * FIELD_PAD) / 3.0) / CARD_ASPECT
+	var cw := clampf(floorf(minf(by_width, minf(by_height_badge, by_height_own))), 44.0, 150.0)
+	# Stapel wachsen mit den Karten mit (bleiben aber schmaler als eine Karte),
+	# danach die Kartenbreite mit dem groesseren Stapelblock neu berechnen.
+	var wide_pile_w := clampf(roundf(cw * 0.62), 60.0, 84.0)
+	var wide_piles_w := 3.0 * wide_pile_w + 2.0 * pile_gap
+	var fixed_wide := 2.0 * side_pad + BADGE_W + BADGE_GAP + 3.0 * CARD_GAP + 4.0 * FIELD_PAD + 2.0 * mid_gap + wide_piles_w + CARD_ASPECT * (2.0 * CARD_GAP + 2.0 * FIELD_PAD)
+	cw = clampf(floorf(minf((bw - fixed_wide) / (4.0 + 3.0 * CARD_ASPECT), minf(by_height_badge, by_height_own))), 44.0, 150.0)
+	var wide_pile_size := Vector2(wide_pile_w, roundf(wide_pile_w * CARD_ASPECT))
+	_pile_card_size = wide_pile_size
+	stock_card.custom_minimum_size = wide_pile_size
+	stock_card.size = wide_pile_size
+	discard_card.custom_minimum_size = wide_pile_size
+	discard_card.size = wide_pile_size
+	drawn_card.custom_minimum_size = wide_pile_size
+	drawn_card.size = wide_pile_size
+	drawn_box.size = drawn_box.get_combined_minimum_size()
+	var wide_slot_h := wide_pile_size.y
+	var target := Vector2(cw, roundf(cw * CARD_ASPECT))
+	if not target.is_equal_approx(_card_size):
+		_card_size = target
+		for column in _player_cards:
+			for view in column:
+				(view as CardView).custom_minimum_size = target
+	_set_cards_size(_opponent_cards[0] as Array, cw)
+	for panel in _opponent_panels:
+		(panel as Control).size = (panel as Control).get_combined_minimum_size()
+
+	# Eigene Auslage links, aufrecht, Schild links daneben.
+	player_area.size = player_area.get_combined_minimum_size()
+	var fsize := player_area.size + Vector2(2.0 * FIELD_PAD, 2.0 * FIELD_PAD)
+	var frame_x := side_pad + BADGE_W + BADGE_GAP
+	var frame_y := (bh - fsize.y) * 0.5
+	player_field.size = fsize
+	player_field.position = Vector2(frame_x, frame_y)
+	player_area.position = Vector2(frame_x + FIELD_PAD, frame_y + FIELD_PAD)
+	player_badge.size = Vector2(BADGE_W, BADGE_H)
+	player_badge.position = Vector2(side_pad, frame_y + fsize.y * 0.5 - BADGE_H * 0.5)
+
+	# Gegnerfeld rechts, um -90 Grad gedreht, Schild aufrecht darueber.
+	for i in _opponent_panels.size():
+		var panel := _opponent_panels[i] as Control
+		var frame := _opponent_frames[i] as Control
+		var badge := _opponent_badges[i] as Control
+		if i == 0:
+			var ofsize := panel.size + Vector2(2.0 * FIELD_PAD, 2.0 * FIELD_PAD)
+			var ocx := bw - side_pad - ofsize.y * 0.5
+			_place_field(panel, frame, badge, Vector2(ocx, center.y), float(SEAT_ROTATIONS["right"]), "above")
+		else:
+			panel.rotation = 0.0
+			frame.rotation = 0.0
+			frame.visible = false
+			badge.visible = false
+
+	# Stapel senkrecht mittig, Abwerfen-Knopf darunter.
+	var block_h := wide_slot_h + 8.0 + throw_size.y
+	var block_top := (bh - block_h) * 0.5
+	_place_piles(center.x, block_top, wide_slot_h, visible_slots, pile_gap, wide_pile_w)
+	throw_button.position = Vector2(center.x - throw_size.x * 0.5, block_top + wide_slot_h + 8.0)
 
 
 func _place_player_human(center_x: float, card_w: float, bh: float) -> void:
@@ -620,16 +700,16 @@ func _refresh_score_bar() -> void:
 	var center_w := 104.0 if compact else 170.0
 	center_info.custom_minimum_size.x = center_w
 	var row_sep := 6.0 if compact else 10.0
-	var points_font := 15 if compact else 20
-	var name_font := 10 if compact else 11
+	var points_font := 15 if compact else 24
+	var name_font := 10 if compact else 12
 	score_left.add_theme_constant_override("separation", 6 if compact else 18)
 	score_right.add_theme_constant_override("separation", 6 if compact else 18)
 	status_row.add_theme_constant_override("separation", int(row_sep))
-	round_label.add_theme_font_size_override("font_size", 10 if compact else 12)
-	turn_label.add_theme_font_size_override("font_size", 15 if compact else 20)
+	round_label.add_theme_font_size_override("font_size", 10 if compact else 13)
+	turn_label.add_theme_font_size_override("font_size", 15 if compact else 22)
 	center_info.add_theme_constant_override("separation", 2 if compact else 0)
-	menu_button.add_theme_font_size_override("font_size", 13 if compact else 16)
-	menu_button.custom_minimum_size = Vector2(58, 36) if compact else Vector2(84, 44)
+	menu_button.add_theme_font_size_override("font_size", 13 if compact else 17)
+	menu_button.custom_minimum_size = Vector2(58, 36) if compact else Vector2(96, 50)
 	# Feste, gleiche Mindestbreite fuer links/rechts: Runde/Zug bleiben exakt mittig.
 	var avail_x := viewport_size.x - 2.0 * _page_margin_value
 	var share := floorf(maxf((avail_x - 24.0 - center_w - 2.0 * row_sep) * 0.5, 0.0))
@@ -645,7 +725,7 @@ func _refresh_score_bar() -> void:
 		var icon := row.get_node("Avatar") as AvatarIcon
 		icon.is_bot = player.is_bot
 		icon.accent = seat_color
-		icon.custom_minimum_size = Vector2(24, 24) if compact else Vector2(30, 30)
+		icon.custom_minimum_size = Vector2(24, 24) if compact else Vector2(34, 34)
 		var name_label := row.get_node("Info/Name") as Label
 		name_label.theme_type_variation = "BoldLabel"
 		var points_label := row.get_node("Info/Points") as Label

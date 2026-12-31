@@ -423,6 +423,11 @@ func _check_seating(player_count: int, expected: Array) -> void:
 		root.size = case[1]
 		await _wait_frames(4)
 		var label := "%d Spieler %s" % [player_count, case[0]]
+		# 1vs1 quer: auf breiten Flaechen sitzt der Gegner gross rechts,
+		# hochkant bleibt er gegenueber oben.
+		var dirs: Array = expected
+		if player_count == 2 and case[0] == "16:9":
+			dirs = ["right"]
 		var canvas_rect := Rect2(Vector2.ZERO, root.get_visible_rect().size)
 		var board := scene.get_node("%Board") as Control
 		var board_rect := board.get_global_rect()
@@ -439,6 +444,8 @@ func _check_seating(player_count: int, expected: Array) -> void:
 			var own_card := (scene.get_node("%PlayerGrid") as GridContainer).get_child(0) as Control
 			var opp_card := (opponents[0] as GridContainer).get_child(0) as Control
 			_check(own_card.custom_minimum_size.is_equal_approx(opp_card.custom_minimum_size), "%s: 1vs1 beide Felder gleich grosse Karten (%s / %s)" % [label, str(own_card.custom_minimum_size), str(opp_card.custom_minimum_size)])
+			if case[0] == "16:9":
+				_check(own_card.custom_minimum_size.x >= 90.0, "%s: 1vs1 quer grosse Karten (%s)" % [label, str(own_card.custom_minimum_size)])
 		var side_centers: Array = []
 		for i in mini(opponents.size(), expected.size()):
 			var panel := opponents[i] as Control
@@ -447,7 +454,7 @@ func _check_seating(player_count: int, expected: Array) -> void:
 			var rect := _transformed_rect(panel)
 			var frame_rect := _transformed_rect(frame)
 			var center := rect.get_center()
-			var dir: String = expected[i]
+			var dir: String = dirs[i]
 			var angle := {"top": PI, "left": PI * 0.5, "right": -PI * 0.5}
 			_rect_inside(rect, canvas_rect, "%s Gegner %d" % [label, i + 1])
 			_rect_inside(frame_rect, canvas_rect, "%s Gegner %d Rahmen" % [label, i + 1])
