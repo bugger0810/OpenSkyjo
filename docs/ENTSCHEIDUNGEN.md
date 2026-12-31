@@ -301,3 +301,16 @@ Folgen:
 - Die groesseren HUD-Texte auf breiten Flaechen bleiben.
 - Geprueft: 85 Tests, Layout-Checks, Ablauf-Check, Screenshots 1vs1
   1455x720 (Zug, gezogen), 4 Spieler 1455x720, 1vs1 hochkant.
+
+## 2026-12-31 – Entfernte Reihen lassen das Raster stehen
+
+- Wird eine Reihe fertig (alle 4 Karten weg), blieb sie bisher leer und die
+  Karten darunter rutschten im GridContainer nach oben. Jetzt zeichnet
+  `CardView.show_empty()` einen dezenten leeren Platz an derselben Stelle.
+  Die 4 Spalten und 3 Reihen bleiben immer gleich; keine Karte rueckt auf.
+- Gilt fuer eigene Auslage, Gegnerfelder und die Gegner-Fokusansicht.
+- Leere Plaetze sind nicht bedienbar und werden bei Drag/Zielen ignoriert
+  (`is_empty`).
+- Tests angepasst: fehlende Karten muessen als leere Plaetze sichtbar sein.
+- Geprueft: Screenshot mit entfernter oberer Reihe (Positionen Reihe 0/1/2
+  bleiben 392/470/548 px), 85 Tests, Layout- und Ablauf-Checks gruen.

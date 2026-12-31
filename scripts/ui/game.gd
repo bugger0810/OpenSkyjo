@@ -512,26 +512,26 @@ func _refresh() -> void:
 			var col := slot % int(state.config.columns)
 			var row := int(slot / int(state.config.columns))
 			var view := views[slot] as CardView
+			view.visible = true
 			if player.has_card(col, row):
 				var card: Card = player.card_at(col, row)
-				view.visible = true
 				view.show_value(card.value, card.face_up)
 				view.set_playable(false)
 			else:
-				view.visible = false
+				view.show_empty()
 
 	# Eigene Auslage
 	var me: PlayerState = state.players[PLAYER_SEAT]
 	for col in state.config.columns:
 		for row in state.config.rows:
 			var view := _player_cards[col][row] as CardView
+			view.visible = true
 			if me.has_card(col, row):
 				var card: Card = me.card_at(col, row)
-				view.visible = true
 				view.show_value(card.value, card.face_up)
 				view.set_playable(_is_player_card_playable(col, row, human_turn, kind))
 			else:
-				view.visible = false
+				view.show_empty()
 
 	# Stapel: Ziehstapel zeigt immer die Rueckseite, Ablage die obere offene Karte.
 	var can_draw := human_turn and state.pending.is_empty() and (state.stock.size() > 0 or state.discard.size() > 1)
@@ -701,13 +701,13 @@ func _refresh_focus_cards() -> void:
 		var col := slot % int(state.config.columns)
 		var row := int(slot / int(state.config.columns))
 		var view := _focus_cards[slot] as CardView
+		view.visible = true
 		if player.has_card(col, row):
 			var card: Card = player.card_at(col, row)
-			view.visible = true
 			view.show_value(card.value, card.face_up)
 			view.set_playable(false)
 		else:
-			view.visible = false
+			view.show_empty()
 
 
 func _set_field_hidden(opponent_index: int, hidden: bool) -> void:
@@ -1030,7 +1030,7 @@ func _slot_at(pointer: Vector2) -> Array:
 		var column: Array = _player_cards[col]
 		for row in column.size():
 			var view := column[row] as CardView
-			if view.visible and view.get_global_rect().has_point(pointer):
+			if view.visible and not view.is_empty and view.get_global_rect().has_point(pointer):
 				return [col, row]
 	return []
 

@@ -175,7 +175,7 @@ func _check_focus(game: Control, label: String, canvas_rect: Rect2, status_bar: 
 			var card: Card = player.card_at(col, row)
 			if not view.visible or view.is_face_up != card.face_up or view.current_value != card.value:
 				cards_ok = false
-		elif view.visible:
+		elif not view.visible or not view.is_empty:
 			cards_ok = false
 		if view.is_playable:
 			readonly = false

@@ -137,7 +137,7 @@ func _run() -> void:
 		for col in game._player_cards.size():
 			for row in (game._player_cards[col] as Array).size():
 				var candidate := game._player_cards[col][row] as CardView
-				if own_view == null and candidate.visible:
+				if own_view == null and candidate.visible and not candidate.is_empty:
 					own_view = candidate
 		var slot_center := own_view.get_global_rect().get_center()
 		game._begin_drag(game.discard_card)

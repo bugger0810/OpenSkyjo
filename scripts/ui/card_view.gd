@@ -15,6 +15,8 @@ const SELECTED_COLOR := Color(1.0, 0.82, 0.639, 1.0)
 const MARKER_SHADOW := Color(0.055, 0.106, 0.145, 0.55)
 const MARKER_INSET := 0.045
 const DIM_MODULATE := Color(1.0, 1.0, 1.0, 0.55)
+const EMPTY_FILL := Color(0.02, 0.06, 0.075, 0.34)
+const EMPTY_LINE := Color(0.659, 0.851, 0.745, 0.16)
 
 const TEX_BACK := "res://assets/cards/card_back.png"
 const TEX_FACE_PATTERN := "res://assets/cards/card_%d.png"
@@ -30,6 +32,8 @@ var current_value: int = 7
 var is_face_up: bool = true
 var is_playable: bool = false
 var is_selected: bool = false
+## Leerer Platz (Reihe entfernt): belegt weiter seinen Platz im Raster.
+var is_empty: bool = false
 
 static var _textures: Dictionary = {}
 
@@ -43,6 +47,15 @@ func _ready() -> void:
 func show_value(value: int, face_up: bool) -> void:
 	current_value = value
 	is_face_up = face_up
+	is_empty = false
+	queue_redraw()
+
+
+func show_empty() -> void:
+	is_empty = true
+	is_playable = false
+	is_selected = false
+	mouse_default_cursor_shape = Control.CURSOR_ARROW
 	queue_redraw()
 
 
@@ -68,7 +81,7 @@ func _gui_input(event: InputEvent) -> void:
 		pressed_here = mouse.button_index == MOUSE_BUTTON_LEFT and mouse.pressed
 	elif event is InputEventScreenTouch:
 		pressed_here = (event as InputEventScreenTouch).pressed
-	if pressed_here and is_playable:
+	if pressed_here and is_playable and not is_empty:
 		card_pressed.emit(self)
 		accept_event()
 
@@ -78,12 +91,27 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	if size.x < 4.0 or size.y < 4.0:
 		return
+	if is_empty:
+		_draw_empty_slot()
+		return
 	_draw_shadow()
 	var texture := _card_texture(current_value, is_face_up)
 	if texture != null:
 		draw_texture_rect(texture, Rect2(Vector2.ZERO, size), false)
 	if is_selected or is_playable:
 		_draw_marker()
+
+
+## Dezenter leerer Platz, damit das Raster nicht zusammenrutscht.
+func _draw_empty_slot() -> void:
+	var w := size.x
+	var radius := w * RADIUS
+	var inset := w * 0.045
+	var rect := Rect2(Vector2.ZERO, size).grow(-inset)
+	draw_colored_polygon(_rr_points(rect, radius - inset, 6), EMPTY_FILL)
+	var border := _rr_points(rect, radius - inset, 6)
+	border.append(border[0])
+	draw_polyline(border, EMPTY_LINE, maxf(1.5, w * 0.02), true)
 
 
 ## Weicher Schatten unter der Karte (zwei gestapelte, dunkle Rundrechtecke).
