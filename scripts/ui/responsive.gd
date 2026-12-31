@@ -36,12 +36,26 @@ static func title_font_size(viewport_size: Vector2) -> int:
 	return 72
 
 
+## Ueberschrift fuer Unterseiten (Setup, Ergebnis).
+static func heading_font_size(viewport_size: Vector2) -> int:
+	if is_portrait(viewport_size):
+		return 38 if viewport_size.x < 420.0 else 46
+	return 46
+
+
 ## Seitenabstand des Inhalts (Canvas-Pixel). Hochkant schmaler, damit die
 ## volle Breite nutzbar bleibt.
 static func page_margin(viewport_size: Vector2) -> int:
 	if is_portrait(viewport_size):
 		return 20 if viewport_size.x < 420.0 else 28
 	return 32
+
+
+## Seitenabstand fuer den Spieltisch (mehr Platz fuer Karten).
+static func game_page_margin(viewport_size: Vector2) -> int:
+	if is_portrait(viewport_size):
+		return 10 if viewport_size.x < 420.0 else 14
+	return 16
 
 
 ## Abstand zwischen den Hauptbloecken.

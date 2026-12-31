@@ -20,9 +20,9 @@ eingetragen.
 | Asset | Ort | Status |
 |---|---|---|
 | App-Icon | `icon.svg` | eigenes Werk, vorhanden |
-| Kartenfronten (Zahlen -2..12) | `assets/cards/` | eigenes Werk, geplant M3 (eigene SVGs bzw. UI-Komponente), Entscheidung siehe ENTSCHEIDUNGEN.md |
-| Kartenruecken | `assets/cards/` | eigenes Werk, geplant M3 (eigenes Design, kein fremdes Deck) |
-| UI-Theme/Farben | Godot-Theme | geplant M2 |
+| Kartenfronten (Zahlen -2..12) | `assets/cards/card_-2.png` bis `card_12.png` | eigenes Werk, vorhanden (600 × 828, 1 : 1,38) |
+| Kartenruecken | `assets/cards/card_back.png` | eigenes Werk, vorhanden |
+| UI-Theme/Farben | `assets/theme/game_theme.tres` | vorhanden |
 | Sounds (Karte legen, aufdecken, abraeumen, Sieg) | `assets/sounds/` | geplant M3 |
 
 ## Asset-Recherche
@@ -45,6 +45,23 @@ Kurzempfehlung daraus (noch nichts davon ist eingebaut oder heruntergeladen):
 Vor jedem Import: Lizenz am Original pruefen, Lizenzdatei mitnehmen und
 unten eintragen. Die Web-Suche war nicht verfuegbar; die Recherche stammt
 aus der angehaengten Datei und wurde nicht erneut gegengeprueft.
+
+## Eigenes Karten-Set (eingebaut)
+
+- Ort: `assets/cards/` (16 PNG, 600 × 828 px, RGBA mit transparenten
+  Rundungen, Radius 66 px). Datei-Liste und Werte: `assets/cards/manifest.json`.
+- Stand: Design **V3, Variante "full"** (grosse Zahl in der Mitte plus
+  Eckzahlen oben links und um 180 Grad gedreht unten rechts; 6 und 9 mit
+  Orientierungsstrich). Die Variante "mini" (200 × 276) steckt im Manifest,
+  ist aber nicht eingebaut; alle Felder und der Gegnerfokus nutzen "full".
+- Gestaltung: eigene geometrische Grafiken (Farbfamilien blau -2/-1,
+  tuerkis 0, gruen 1-4, gelb 5-8, rot 9-12; Rueckseite dunkelblau mit
+  Mint/Gold-Emblem). Keine Original-Grafiken, Marken oder Logos.
+- Ziffern auf den Fronten sind mit **Inter Bold** gesetzt (SIL Open Font
+  License 1.1, https://github.com/rsms/inter/). Es ist keine Schriftdatei im
+  Projekt; die Ziffern sind Teil der PNGs.
+- Im Spiel: `scripts/ui/card_view.gd` zeigt die Textur als Karte und legt den
+  Wahl-/Auswahl-Rahmen als Overlay darueber.
 
 ## Erlaubte Quellen fuer fremde Assets
 

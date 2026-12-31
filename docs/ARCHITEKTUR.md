@@ -49,16 +49,24 @@ Regeln fuer die Schichtung:
 | `scripts/ai/bot.gd` | Basis-Interface `choose_action(state) -> Action` |
 | `scripts/ai/bot_*` | Einfacher, mittlerer, starker Bot |
 
-## UI-Szenen (Plan)
+## UI-Szenen
 
-| Szene | Inhalt |
-|---|---|
-| `scenes/main.tscn` | Startmenue: Spiel starten, Regeln, Einstellungen, Impressum/Lizenzen |
-| `scenes/setup.tscn` | Spielerzahl, Bot-Stufen, Name, optionale Regelvariante |
-| `scenes/game.tscn` | Spieltisch: eigene Auslage 4x3, Gegnerauslagen, Stapel, Zuganzeigen |
-| `scenes/round_result.tscn` | Rundenergebnis mit Aufschluesselung (Summe, Verdopplung, Gesamt) |
-| `scenes/game_over.tscn` | Endstand, Sieger, Revanche |
-| `scenes/rules_screen.tscn` | Regeltext aus `docs/REGELN.md` (kurz, in-app) |
+| Szene | Inhalt | Stand |
+|---|---|---|
+| `scenes/main.tscn` | Startmenue: Spiel starten, Beenden | vorhanden |
+| `scenes/setup.tscn` | Name, Spielerzahl 2-4, Bot-Stufe (Einfach) | vorhanden |
+| `scenes/card.tscn` | Karten-Baustein (Wert, verdeckt/offen, waehlbar, ausgewaehlt) | vorhanden |
+| `scenes/game.tscn` | Spieltisch: eigene Auslage unten, 1-3 Gegner im Kreis (oben/links/rechts gedreht) mit Namensschildern, Stapel in der Mitte (Ziehstapel als Kartenrueckseite), Gegnerfokus (`FocusLayer`), HUD-Leiste unten (`StatusBar`), Bot-Timer, eingebettetes Rundenergebnis | vorhanden |
+| `scenes/round_result.tscn` | Overlay fuer Rundenergebnis und Spielende (Summe, Verdopplung, Gesamt, Sieger, Naechste Runde / Revanche) | vorhanden |
+| `scenes/rules_screen.tscn` | Regeltext aus `docs/REGELN.md` (kurz, in-app) | geplant |
+
+Szenen-Aufbau (M2):
+
+- `card.tscn` + `scripts/ui/card_view.gd`: eigene Karte mit Face/Back/Marker.
+- `game.tscn` + `scripts/ui/game.gd`: alle Knoten stehen in der Szene (`Board` mit `PlayerField`, `PlayerBadge`, `OpponentFrame0..2`, `OpponentBadge0..2` (aufrechte Schilder), `Opponent0..2`, `PlayerArea`/`PlayerGrid` mit 12 Slots, `Piles` mit `StockCard`/`DiscardCard`/`DrawnBox`/`DrawnCard`, `ThrowButton`; `FocusLayer` mit `FocusDim`, `FocusView` (`FocusBg`, `FocusHeader` mit `FocusName` und `FocusClose`, `FocusGrid` mit 12 `CardView`s); `StatusBar`/`StatusBarRow` mit `ScoreLeft`, `CenterInfo` (`RoundLabel`, `TurnLabel`), `ScoreRight` und `MenuButton`, `Score0..3` mit `Avatar` (`AvatarIcon`) und `Info` (Name, Punkte); RoundResult-Instanz, BotTimer). Das Script setzt Lage/Drehung/Groessen nach Seitenverhaeltnis, fuellt alles aus `RulesEngine.state`, steuert Klick, Drag and Drop (Geisterkarte, Zielhervorhebung) und den Gegnerfokus (Oeffnen/Schliessen per Tween, nur ansehen).
+- `scripts/ai/simple_bot.gd` (`SimpleBot`): Stufe "Einfach". Nimmt eine Ablagekarte bis 4 (oder <= 0) und tauscht die schlechteste offene Karte; sonst ziehen, bei besserem Wert tauschen, sonst abwerfen und zufaellig eine verdeckte Karte aufdecken.
+- `scripts/core/game_session.gd` (`GameSession`): statische Klasse, die Engine und Spielerliste zwischen Menue, Setup und Spiel haelt (kein Autoload).
+- `scripts/tools/build_scenes.gd`: einmaliger Generator, mit dem setup/game/round_result erzeugt wurden. Danach sind die `.tscn`-Dateien die Quelle und werden im Editor gepflegt.
 
 ## Anzeige und Skalierung
 
@@ -107,15 +115,18 @@ Regeln fuer alle Szenen:
 - Jede Szene liegt innerhalb von `SafeArea` -> `MarginContainer`.
 - Keine schwarzen Balken: Hintergrund fuellt die Canvas komplett.
 
-Layout-Konzept Spieltisch (M2):
+Layout-Konzept Spieltisch (Konzept `docs/Spielfeld_Handoff.zip`):
 
-- Eigene Auslage gross und antippbar im unteren Bereich.
-- Gegner kompakt oben/seitlich, mit sichtbarer Kartenzahl und offenen Karten.
-- Ziehstapel und Ablagestapel mittig, mit klarer Zugfuehrung (Hinweistext +
-  Hervorhebung erlaubter Ziele).
-- Hochkant: Auslagen untereinander; quer: eigene Auslage unten, Gegner
-  oben/seitlich. Die Aufteilung folgt `Responsive.is_portrait(canvas)`.
-- Bedienung: Tap/Klick zuerst, Tastatur optional (Zahlen 1-12, Enter, Esc).
+- Face-to-Face-Tisch: eigene Auslage unten, Gegnerfelder je Sitzplatz
+  gedreht (oben 180, links +90, rechts -90), Stapel in der Tischmitte.
+- Eine HUD-Leiste ganz unten (Punkte links/rechts, Runde/Zug mittig, Menue).
+- Gegnerfokus als reine Lesehilfe: Klick auf ein Gegnerfeld zeigt die
+  Auslage gross und aufrecht in der Tischmitte; HUD bleibt sichtbar, der
+  Spielzustand aendert sich nicht, verdeckte Karten bleiben verdeckt.
+- Hochkant: kleinere Schriften und Felder; die Aufteilung folgt weiterhin
+  nur `Responsive` (Seitenverhaeltnis), nicht der Plattform.
+- Bedienung: Tap/Klick und Drag and Drop; Tastatur optional (Zahlen 1-12,
+  Enter, Esc schliesst den Fokus).
 - Zustaende nie nur ueber Farbe unterscheiden; immer auch Text/Form.
 
 ## Datenfluss eines Zuges

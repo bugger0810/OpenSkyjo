@@ -1,0 +1,157 @@
+{
+  "aspect_ratio_width_to_height": "1:1.38",
+  "format": "PNG RGBA",
+  "transparent_corners": true,
+  "variants": {
+    "full": {
+      "directory": "full",
+      "width": 600,
+      "height": 828,
+      "corner_radius_px": 66,
+      "corner_indices": true,
+      "bottom_right_rotation_deg": 180,
+      "orientation_lines_for": [
+        6,
+        9
+      ],
+      "recommended": "Standardansicht und gedrehte Karten"
+    },
+    "mini": {
+      "directory": "mini",
+      "width": 200,
+      "height": 276,
+      "corner_radius_px": 22,
+      "corner_indices": true,
+      "bottom_right_rotation_deg": 180,
+      "center_number": false,
+      "orientation_lines_for": [
+        6,
+        9
+      ],
+      "recommended": "Kleine Gegner-/Übersichtskarten, auch kopfüber, z.B. 34 px Breite"
+    }
+  },
+  "fronts": [
+    {
+      "value": -2,
+      "family": "blue",
+      "ink": "#183658",
+      "number_ink_width": 472.0,
+      "number_ink_height": 270.3,
+      "file": "card_-2.png"
+    },
+    {
+      "value": -1,
+      "family": "blue",
+      "ink": "#183658",
+      "number_ink_width": 472.0,
+      "number_ink_height": 309.3,
+      "file": "card_-1.png"
+    },
+    {
+      "value": 0,
+      "family": "turquoise",
+      "ink": "#174A46",
+      "number_ink_width": 295.3,
+      "number_ink_height": 327.0,
+      "file": "card_0.png"
+    },
+    {
+      "value": 1,
+      "family": "green",
+      "ink": "#294623",
+      "number_ink_width": 193.7,
+      "number_ink_height": 327.0,
+      "file": "card_1.png"
+    },
+    {
+      "value": 2,
+      "family": "green",
+      "ink": "#294623",
+      "number_ink_width": 279.3,
+      "number_ink_height": 326.7,
+      "file": "card_2.png"
+    },
+    {
+      "value": 3,
+      "family": "green",
+      "ink": "#294623",
+      "number_ink_width": 282.7,
+      "number_ink_height": 327.0,
+      "file": "card_3.png"
+    },
+    {
+      "value": 4,
+      "family": "green",
+      "ink": "#294623",
+      "number_ink_width": 303.3,
+      "number_ink_height": 327.0,
+      "file": "card_4.png"
+    },
+    {
+      "value": 5,
+      "family": "yellow",
+      "ink": "#60410C",
+      "number_ink_width": 275.7,
+      "number_ink_height": 327.0,
+      "file": "card_5.png"
+    },
+    {
+      "value": 6,
+      "family": "yellow",
+      "ink": "#60410C",
+      "number_ink_width": 284.3,
+      "number_ink_height": 327.0,
+      "file": "card_6.png"
+    },
+    {
+      "value": 7,
+      "family": "yellow",
+      "ink": "#60410C",
+      "number_ink_width": 261.3,
+      "number_ink_height": 327.0,
+      "file": "card_7.png"
+    },
+    {
+      "value": 8,
+      "family": "yellow",
+      "ink": "#60410C",
+      "number_ink_width": 285.0,
+      "number_ink_height": 327.0,
+      "file": "card_8.png"
+    },
+    {
+      "value": 9,
+      "family": "red",
+      "ink": "#632D2B",
+      "number_ink_width": 283.0,
+      "number_ink_height": 326.7,
+      "file": "card_9.png"
+    },
+    {
+      "value": 10,
+      "family": "red",
+      "ink": "#632D2B",
+      "number_ink_width": 472.0,
+      "number_ink_height": 319.0,
+      "file": "card_10.png"
+    },
+    {
+      "value": 11,
+      "family": "red",
+      "ink": "#632D2B",
+      "number_ink_width": 387.3,
+      "number_ink_height": 327.0,
+      "file": "card_11.png"
+    },
+    {
+      "value": 12,
+      "family": "red",
+      "ink": "#632D2B",
+      "number_ink_width": 470.3,
+      "number_ink_height": 326.7,
+      "file": "card_12.png"
+    }
+  ],
+  "back": "card_back.png"
+}

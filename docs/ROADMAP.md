@@ -22,17 +22,18 @@ Singleplayer gegen Bots.
 - [x] Vollstaendige Regel-Tests, alle gruen (67 Tests, inkl. Zufallssimulation ganzer Partien)
 - [x] Ereignisprotokoll fuer UI/Animationen
 
-## M2 – Spielbar gegen einfachen Bot (UI)
+## M2 – Spielbar gegen einfachen Bot (UI) (Kern fertig)
 
-- [ ] Startmenue, Spieler-Setup (Name, Spieleranzahl 2–4, Bot-Stufe)
-- [ ] Spieltisch: eigene Auslage 4x3, Gegner, Stapel, Zugfuehrung
-- [ ] Startaufdecken (2 Karten waehlen)
-- [ ] Alle Zugschritte mit klarer Fuehrung und Hinweis bei ungueltigem Zug
-- [ ] Einfacher Bot (Zufall/Heuristik), Zug-Pause fuer Lesbarkeit
-- [ ] Rundenergebnis mit Aufschluesselung, Gesamtstand, naechste Runde
-- [ ] Spielende, Sieger, Revanche
-- [ ] Regel-Ansicht in der App, Einstellungen (Sound, Tempo)
-- [ ] Responsive Layout fuer Handy hochkant und PC quer
+- [x] Startmenue, Spieler-Setup (Name, Spieleranzahl 2–4, Bot-Stufe)
+- [x] Spieltisch: eigene Auslage 4x3, Gegner, Stapel, Zugfuehrung
+- [x] Startaufdecken (2 Karten waehlen)
+- [x] Alle Zugschritte mit klarer Fuehrung und Hinweis bei ungueltigem Zug
+- [x] Einfacher Bot (Heuristik), Zug-Pause fuer Lesbarkeit
+- [x] Rundenergebnis mit Aufschluesselung, Gesamtstand, naechste Runde
+- [x] Spielende, Sieger, Revanche
+- [x] Responsive Layout fuer Handy hochkant und PC quer
+- [ ] Regel-Ansicht in der App
+- [ ] Einstellungen (Sound, Tempo)
 
 ## M3 – Bot-Feinschliff und Spielgefuehl
 

@@ -1,15 +1,20 @@
 extends Control
-## Startmenue. Die Anordnung folgt dem tatsaechlichen Seitenverhaeltnis:
+## Startmenü. Die Anordnung folgt dem tatsächlichen Seitenverhältnis:
 ## hochkant untereinander, quer nebeneinander. Keine Plattformabfragen.
 
 @onready var content: BoxContainer = %Content
 @onready var title_label: Label = %Title
 @onready var page_margin: MarginContainer = %PageMargin
+@onready var start_button: Button = %StartButton
+@onready var quit_button: Button = %QuitButton
 
 
 func _ready() -> void:
 	resized.connect(_apply_layout)
 	_apply_layout()
+	start_button.pressed.connect(_on_start_pressed)
+	quit_button.pressed.connect(_on_quit_pressed)
+	start_button.grab_focus()
 
 
 func _apply_layout() -> void:
@@ -26,3 +31,11 @@ func _apply_layout() -> void:
 	page_margin.add_theme_constant_override("margin_right", margin)
 	page_margin.add_theme_constant_override("margin_top", margin)
 	page_margin.add_theme_constant_override("margin_bottom", margin)
+
+
+func _on_start_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/setup.tscn")
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()

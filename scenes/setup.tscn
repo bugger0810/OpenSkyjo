@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="1_c2oie"]
+[ext_resource type="Script" path="res://scripts/ui/setup.gd" id="2_43g3h"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="3_tpmpd"]
+
+[node name="Setup" type="Control" unique_id=773595871]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_c2oie")
+script = ExtResource("2_43g3h")
+
+[node name="Background" type="ColorRect" parent="." unique_id=584153525]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.168627, 0.180392, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=1456159360]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("3_tpmpd")
+
+[node name="PageMargin" type="MarginContainer" parent="SafeArea" unique_id=1326733782]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="Center" type="CenterContainer" parent="SafeArea/PageMargin" unique_id=463596850]
+layout_mode = 2
+
+[node name="Content" type="BoxContainer" parent="SafeArea/PageMargin/Center" unique_id=1930842096]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+vertical = true
+
+[node name="Header" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content" unique_id=1765637164]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="SafeArea/PageMargin/Center/Content/Header" unique_id=1415850512]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Neues Spiel"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="SafeArea/PageMargin/Center/Content/Header" unique_id=353023689]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Spielerzahl, Name und Bot-Stufe"
+horizontal_alignment = 1
+
+[node name="Form" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content" unique_id=2082644142]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+
+[node name="NameRow" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/Form" unique_id=684771583]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NameLabel" type="Label" parent="SafeArea/PageMargin/Center/Content/Form/NameRow" unique_id=929406375]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Dein Name"
+
+[node name="NameEdit" type="LineEdit" parent="SafeArea/PageMargin/Center/Content/Form/NameRow" unique_id=866535641]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Spieler"
+max_length = 16
+
+[node name="CountRow" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/Form" unique_id=1088614200]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CountLabel" type="Label" parent="SafeArea/PageMargin/Center/Content/Form/CountRow" unique_id=141832843]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Spieler am Tisch"
+
+[node name="CountOption" type="OptionButton" parent="SafeArea/PageMargin/Center/Content/Form/CountRow" unique_id=1205226094]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "2 Spieler (1 Bot)"
+popup/item_0/id = 0
+popup/item_1/text = "3 Spieler (2 Bots)"
+popup/item_1/id = 1
+popup/item_2/text = "4 Spieler (3 Bots)"
+popup/item_2/id = 2
+
+[node name="LevelRow" type="VBoxContainer" parent="SafeArea/PageMargin/Center/Content/Form" unique_id=583896383]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LevelLabel" type="Label" parent="SafeArea/PageMargin/Center/Content/Form/LevelRow" unique_id=1071296592]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Bot-Schwierigkeit"
+
+[node name="LevelOption" type="OptionButton" parent="SafeArea/PageMargin/Center/Content/Form/LevelRow" unique_id=1558915220]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+selected = 0
+item_count = 1
+popup/item_0/text = "Einfach"
+popup/item_0/id = 0
+
+[node name="Buttons" type="HBoxContainer" parent="SafeArea/PageMargin/Center/Content/Form" unique_id=2063704994]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BackButton" type="Button" parent="SafeArea/PageMargin/Center/Content/Form/Buttons" unique_id=1517540355]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Zurück"
+
+[node name="StartButton" type="Button" parent="SafeArea/PageMargin/Center/Content/Form/Buttons" unique_id=2147241713]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(176, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Spiel starten"

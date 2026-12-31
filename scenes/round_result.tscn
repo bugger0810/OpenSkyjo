@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/theme/game_theme.tres" id="1_0de57"]
+[ext_resource type="Script" path="res://scripts/ui/round_result.gd" id="2_6j8un"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="3_lc7ni"]
+
+[node name="RoundResult" type="Control" unique_id=2054293831]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_0de57")
+script = ExtResource("2_6j8un")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1558606520]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=420008919]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+script = ExtResource("3_lc7ni")
+
+[node name="Center" type="CenterContainer" parent="SafeArea" unique_id=469987768]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="SafeArea/Center" unique_id=1662696232]
+layout_mode = 2
+
+[node name="Pad" type="MarginContainer" parent="SafeArea/Center/Panel" unique_id=2004596584]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Box" type="VBoxContainer" parent="SafeArea/Center/Panel/Pad" unique_id=987776224]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="SafeArea/Center/Panel/Pad/Box" unique_id=2073442096]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Runde beendet"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="SafeArea/Center/Panel/Pad/Box" unique_id=883027796]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HeaderRow" type="HBoxContainer" parent="SafeArea/Center/Panel/Pad/Box" unique_id=891164245]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameHeader" type="Label" parent="SafeArea/Center/Panel/Pad/Box/HeaderRow" unique_id=1425871445]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Spieler"
+
+[node name="RoundHeader" type="Label" parent="SafeArea/Center/Panel/Pad/Box/HeaderRow" unique_id=316449381]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Runde"
+horizontal_alignment = 2
+
+[node name="TotalHeader" type="Label" parent="SafeArea/Center/Panel/Pad/Box/HeaderRow" unique_id=807766826]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Gesamt"
+horizontal_alignment = 2
+
+[node name="Separator" type="HSeparator" parent="SafeArea/Center/Panel/Pad/Box" unique_id=682369083]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="SafeArea/Center/Panel/Pad/Box" unique_id=1517357922]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Winner" type="Label" parent="SafeArea/Center/Panel/Pad/Box" unique_id=1336472285]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="SafeArea/Center/Panel/Pad/Box" unique_id=806374879]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="MenuButton" type="Button" parent="SafeArea/Center/Panel/Pad/Box/Buttons" unique_id=1225827383]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 64)
+layout_mode = 2
+text = "Hauptmenü"
+
+[node name="NextButton" type="Button" parent="SafeArea/Center/Panel/Pad/Box/Buttons" unique_id=1367349010]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 64)
+layout_mode = 2
+text = "Nächste Runde"

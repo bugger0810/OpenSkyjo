@@ -134,3 +134,108 @@ Folgen:
   - Keine Fehler im Browser-Log.
 - Hinweis: Der Browser war ein Desktop-Browser mit verkleinertem Viewport.
   Echte Geraete mit Notch (Safe Area) wurden nicht getestet.
+
+## 2026-12-31 – M2-Kern: echte Szenen fuer Karte, Setup, Spieltisch und Ergebnis
+
+- Neue echte Szenen: `scenes/card.tscn`, `scenes/setup.tscn`,
+  `scenes/game.tscn`, `scenes/round_result.tscn`. Sie wurden einmalig mit
+  `scripts/tools/build_scenes.gd` erzeugt (Knoten, Layout, Theme, Instanzen)
+  und sind ab jetzt die Quelle; Pflege im Editor.
+- `scenes/game.tscn` enthaelt alle Knoten (TopBar, Gegnerfelder, Stapel,
+  eigene 12 Karten-Slots, BotTimer, eingebettetes RoundResult). Das Script
+  `scripts/ui/game.gd` fuellt sie nur aus dem Engine-Zustand.
+- Spieltisch-Layout nur ueber das Seitenverhaeltnis: quer nebeneinander
+  (SidePanel links, eigene Auslage rechts), hochkant untereinander.
+  Karten sind immer hochkant (Seitenverhaeltnis ca. 1:1,38) und passen sich
+  der Breite an; eigene Karten 44-96 px breit, Gegnerkarten 34-46 px.
+- Bot-Stufe "Einfach" (`scripts/ai/simple_bot.gd`, `SimpleBot`): einfache
+  Heuristik, keine UI-Abhaengigkeit, deterministisch mit uebergebenem RNG.
+- `scripts/core/game_session.gd` (`GameSession`): statische Klasse fuer die
+  laufende Partie zwischen den Szenen, kein Autoload (laeuft auch in
+  Headless-Checks).
+- Rundenergebnis und Spielende sind ein Overlay (`round_result.tscn`), das
+  in `game.tscn` eingebettet und standardmaessig unsichtbar ist.
+- Keine Aenderung an der Spiellogik in `scripts/core/` (nur `game_session.gd`
+  ergaenzt) und an `scripts/rules/`.
+- Geprueft: 85 Headless-Tests (inkl. Bot-Partien), Layout-Checks fuer alle
+  vier Szenen in 16:9, 21:9, 4:3, 9:16, 9:20, Quadrat und dynamischem
+  Umschalten, Ablauf-Check Spieltisch (Startkarten, Zuege, Bots, Ergebnis,
+  naechste Runde, Spielende, Revanche) sowie Screenshots zur Sichtpruefung.
+  Auf echten Mobilgeraeten weiterhin nicht getestet.
+
+## 2026-12-31 – Spieltisch: Sitzordnung im Kreis, Stapel in der Mitte
+
+- `scenes/game.tscn` hat kein SidePanel/PlayArea mehr, sondern einen freien
+  `Board`-Bereich. `scripts/ui/game.gd` setzt Lage und Groesse der Bloecke
+  nach Seitenverhaeltnis (weiterhin nur ueber `Responsive`).
+- Der Ziehstapel ist keine Text-Schaltflaeche mehr, sondern sitzt als Karte
+  (`StockCard`, `CardView` mit Rueckseite) links neben der Ablage. Beide
+  Stapel bilden eine Gruppe und stehen waagerecht in der Tischmitte, auf
+  gleicher Hoehe. `tooltip_text` nennt die Restzahl; eine Zahl auf der Karte
+  gibt es nicht mehr.
+- Gezogene Karte erscheint als dritter Slot rechts daneben, der Knopf heisst
+  kurz "Abwerfen" und steht rechts neben den Stapeln (quer) bzw. darunter
+  (hochkant oder wenn quer kein Platz ist).
+- Sitzordnung: Mensch unten, aufrecht. 2 Spieler gegenueber (Gegner oben,
+  180 Grad gedreht). 3 Spieler: Gegner links (+90 Grad) und rechts
+  (-90 Grad). 4 Spieler im Kreis: links, oben, rechts. Die Gegnerfelder
+  drehen sich um ihre Mitte und liegen auf Hoehe der Stapelzone.
+- Geprueft: 85 Tests, Layout-Checks inkl. neuer Pruefungen fuer Sitzordnung
+  (2/3/4 Spieler, quer und hochkant), Stapelmitte, Rueckseite am Ziehstapel
+  und Ueberlappungsfreiheit mit gezogener Karte, Ablauf-Check, Screenshots
+  in 16:9 und 9:16.
+
+## 2026-12-31 – Drag and Drop, Punkte-Leiste, weniger Text
+
+- **Drag and Drop** (`scripts/ui/game.gd`, `CardView.card_pressed`):
+  - Ziehbare Quellen: die gezogene Karte (`DrawnCard`) und die obere
+    Ablagekarte (`DiscardCard`).
+  - Gezogene Karte auf eine eigene Karte ziehen = tauschen.
+    Gezogene Karte auf die Ablage ziehen = abwerfen (danach aufdecken).
+    Ablagekarte auf eine eigene Karte ziehen = nehmen und tauschen.
+  - Waehrend des Ziehens folgt eine Geisterkarte dem Finger/Mauszeiger,
+    die Zielkarte wird gold hervorgehoben. Ein kurzer Tipp (ohne Bewegung)
+    wirkt wie bisher als Klick. Der Knopf "Abwerfen" bleibt als Alternative.
+  - Punkte, Textanzeigen und Geisterkarte werden bei Rundenende/Revanche
+    sauber beendet (`_cancel_drag`).
+- **Punkte-Leiste unten** (`StatusBar`, `StatusPlayers`, `Score0..3`):
+  RTS-artige Leiste mit einem Abschnitt je Spieler (farbiger Punkt, Name,
+  Punktestand). Der aktive Spieler ist gold hervorgehoben. Die Texte am
+  Tisch (Spielernamen, "Ziehen", "Ablage", "Gezogen") und die lange
+  Hinweiszeile sind entfernt; oben bleiben nur Runde, Zuganzeige und Menue.
+- Geprueft: 85 Tests, Layout-Checks (inkl. Leiste unten, 4 Abschnitte,
+  Namen/Punkte gegen den Spielstand), Ablauf-Check inkl. Drag-Checks
+  (Geist, Hervorhebung, Tausch ueber Ablagekarte), Screenshots in 16:9 und
+  9:16 mit gezogener Karte und Drag-Vorschau.
+
+## 2026-12-31 – Spielfeld-Konzept umgesetzt: Face-to-Face, HUD-Leiste, Gegnerfokus
+
+- Grundlage: `docs/Spielfeld_Handoff.zip` (Layout-Skizzen 1vs1 und 4 Spieler,
+  `Spielfeld_Layout_und_Gegnerfokus.md`). Zieh- und Ablage bleiben Karten,
+  keine Texte.
+- **Felder:** jedes Feld ist ein 4x3-Raster im Kartenverhaeltnis 1:1,38.
+  Eigene Auslage unten (0 Grad), Gegner je Sitzplatz gedreht (oben 180,
+  links +90, rechts -90). Bei 1vs1 sind beide Felder gleich gross und mittig.
+  Seitliche Felder ruecken so weit nach unten, dass das Schild oben im
+  Tischbereich bleibt. Der eigene Rahmen traegt das Schild "DU" links,
+  Gegnerfelder tragen ihr Schild aufrecht ueber dem Feld.
+- **HUD-Leiste unten** (`StatusBar`): genau eine Leiste mit DU + BOT 1 links,
+  Runde/Zug in der Mitte, BOT 2 + BOT 3 + Menue rechts. Linke und rechte
+  Gruppe haben dieselbe Mindestbreite, damit die Mitte exakt mittig bleibt.
+  Fuer schmale Flaechen (hochkant oder unter 1000 px Breite) gibt es kleine
+  Schriftgroessen; Kuerzel "P" statt "Punkte". Avatare zeichnet
+  `scripts/ui/avatar_icon.gd` (`AvatarIcon`, Mensch/Roboter).
+- **Gegnerfokus** (`FocusLayer` ueber dem Tisch, unter dem HUD): Klick/Tipp
+  auf ein Gegnerfeld oeffnet eine schreibgeschuetzte Kopie der Auslage in
+  der Tischmitte, aufrecht, mit Namen und X-Knopf. Oeffnen 0,34 s (Bewegung,
+  Drehung, Skalierung), Schliessen 0,28 s, Hintergrund-Dim 0,5; Escape,
+  X oder Klick aussen schliesst; waehrend der Animation sind Eingaben
+  gesperrt. Verdeckte Karten bleiben verdeckt. Der Kopfbereich ist so hoch
+  wie Name + X-Knopf, damit sich beides nicht ueberlappt; bei der Groesse
+  werden Tischbereich oberhalb des HUD und Rand beruecksichtigt.
+- **Mini-Karten** (200 x 276) sind weiterhin nicht eingebaut; alle Felder
+  und der Fokus nutzen die Full-Karten.
+- Geprueft: 85 Tests, Layout-Checks (HUD, Schilder, 1vs1-Gleichgroesse,
+  Sitzordnung, Fokus mit simuliertem X-Klick) und Ablauf-Check gruen;
+  Screenshots 1vs1 quer, 4 Spieler quer und hochkant, Fokus waehrend des
+  Oeffnens und offen (Sichtpruefung). Auf echten Geraeten nicht getestet.

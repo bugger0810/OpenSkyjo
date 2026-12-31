@@ -1,7 +1,9 @@
 # Godot
 .godot/
 *.translation
-build/
+build/*
+!build/web/
+build/web/*.import
 android/
 ios/
 

@@ -76,17 +76,19 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="StartButton" type="Button" parent="SafeArea/PageMargin/Center/Content/Actions"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 64)
 layout_mode = 2
 size_flags_horizontal = 4
-disabled = true
 text = "Spiel starten"
 
-[node name="Hint" type="Label" parent="SafeArea/PageMargin/Center/Content/Actions"]
+[node name="QuitButton" type="Button" parent="SafeArea/PageMargin/Center/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Spiel folgt in Meilenstein M2."
-horizontal_alignment = 1
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Beenden"
 
 [node name="Version" type="Label" parent="SafeArea/PageMargin/Center/Content/Actions"]
 layout_mode = 2

@@ -6,9 +6,11 @@ Singleplayer gegen Bots. Das Spiel wird nicht monetarisiert.
 ## Status
 
 - **M0 – Projektinitialisierung:** fertig.
-- **M1 – Spiellogik:** fertig (`scripts/core/`, 78 Tests gruen inkl. Layout).
-- **Web-Build:** laeuft (`build/web/`), Anzeige im Browser in 16:9, 21:9, 4:3, 9:16, 9:20 geprueft.
-- Naechster Schritt: **M2 – Spielbar gegen einfachen Bot** (UI).
+- **M1 – Spiellogik:** fertig (`scripts/core/`).
+- **M2 – Spielbar gegen einfachen Bot:** Kern fertig (Szenen `main`, `setup`, `card`, `game`, `round_result`; Bot-Stufe "Einfach"; 85 Tests gruen).
+- **Web-Build:** zuletzt in v0.1.0 im Browser geprueft (`build/web/`).
+- **Kartengrafiken:** eigenes Set in `assets/cards/` (Fronten -2 bis 12 + Ruecken), eingebaut ueber `scripts/ui/card_view.gd`.
+- Offen in M2: Regel-Ansicht in der App, Einstellungen (Sound, Tempo).
 
 ## Tech-Stack
 
@@ -37,8 +39,11 @@ MSYS2_ARG_CONV_EXCL='*' "$GODOT" --path .
 # Regel- und Layout-Tests
 MSYS2_ARG_CONV_EXCL='*' "$GODOT" --headless --path . --script res://scripts/tests/run_tests.gd
 
-# UI-Layout-Checks (16:9, 21:9, 4:3, 9:16, 9:20, Quadrat, dynamisches Umschalten)
+# UI-Layout-Checks (Menue, Setup, Spieltisch, Ergebnis; 16:9, 21:9, 4:3, 9:16, 9:20, Quadrat, dynamisches Umschalten)
 MSYS2_ARG_CONV_EXCL='*' "$GODOT" --headless --path . --script res://scripts/tests/run_ui_layout_checks.gd
+
+# Ablauf-Check Spieltisch (Startkarten, Zuege, Bots, Ergebnis, Revanche)
+MSYS2_ARG_CONV_EXCL='*' "$GODOT" --headless --path . --script res://scripts/tests/run_ui_flow_checks.gd
 
 # Web-Build exportieren (Zielordner vorher anlegen)
 mkdir -p build/web
@@ -49,11 +54,13 @@ MSYS2_ARG_CONV_EXCL='*' "$GODOT" --headless --path . --export-release "Web" buil
 
 ```
 project.godot          Godot-Projektdatei
-scenes/                Szenen (UI, Spielbrett)
-scripts/core/          Reine Spiellogik (keine UI, kein Rendering)
-scripts/ai/            Bot-Entscheidungen
+assets/cards/          Kartenbilder (eigenes Werk: card_back.png, card_-2..12.png, manifest.json)
+scenes/                Szenen: main, setup, card, game, round_result
+scripts/core/          Reine Spiellogik (keine UI, kein Rendering) + GameSession
+scripts/ai/            Bot-Entscheidungen (simple_bot.gd)
 scripts/ui/            Steuerung der Szenen und Darstellung
-scripts/tests/         Regel-Tests + Testlaeufer
+scripts/tools/         Hilfsskripte (Szenen-Generator, Screenshot-Capture)
+scripts/tests/         Regel-Tests, Bot-Tests, Testlaeufer, UI-Layout- und Ablauf-Checks
 assets/cards/          Karten-Grafiken (eigene SVGs)
 assets/fonts/          Schriften (nur freie Lizenzen)
 assets/sounds/         Toene (nur freie Lizenzen)
