@@ -1,0 +1,14 @@
+# Godot
+.godot/
+*.translation
+build/
+android/
+ios/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Freebuff
+.cloud-attachments/
+.freebuff/
